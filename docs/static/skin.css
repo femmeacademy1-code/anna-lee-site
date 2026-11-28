@@ -332,3 +332,5 @@
 .contact-page #form .contact-grid > div:first-child { max-width: 38rem; }
 .contact-page #form .contact-lines { justify-items: center; }
 .contact-page #form .form-box { width: 100%; max-width: 38rem; text-align: start; }
+
+.dots { letter-spacing: .22em; }

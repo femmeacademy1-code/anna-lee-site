@@ -901,8 +901,9 @@ def page_workshops():
              mark=card_art(p["slug"]))
         for p in PRODUCTS
     ]), wide=True, hid="now", center=True)
-    later = sec("ובהמשך..", box(rings_list(["סדנאות נשימה", "סדנאות ייעודיות לנשים", "קורסים מקצועיים למטפלים"])
+    later = sec("ובהמשך...", box(rings_list(["סדנאות נשימה", "סדנאות ייעודיות לנשים", "קורסים מקצועיים למטפלים"])
                             + '<p><a class="more" href="/free">לכלים החינמיים</a></p>'), center=True)
+    later = later.replace("ובהמשך...", 'ובהמשך<span class="dots">...</span>', 1)
     later = later.replace('<div class="sec-head center">', f'<div class="sec-head center"><span class="cta-lotus" aria-hidden="true">{LP_MARK}</span>', 1)
     return layout(
         "/workshops",
