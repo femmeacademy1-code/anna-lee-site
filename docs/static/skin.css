@@ -307,7 +307,7 @@
 
 /* ---------- "כלים חינמיים" ---------- */
 .free-page .workshops-hero { background: var(--cream); padding-bottom: clamp(7rem, 14vw, 11rem); }
-.free-page .free-extra { font-size: clamp(1.1rem, 1.7vw, 1.3rem); line-height: 1.8; max-width: 38rem; margin: 0 auto; color: var(--text); text-shadow: 0 0 14px rgba(255, 255, 255, .95), 0 0 3px rgba(255, 255, 255, .7); }
+.free-page .free-extra { font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.8; max-width: 48rem; margin: 0 auto; color: var(--text); text-shadow: 0 0 14px rgba(255, 255, 255, .95), 0 0 3px rgba(255, 255, 255, .7); }
 .free-page .free-extra .lp-key { font-weight: 700; }
 .free-page .lp-sub strong { font-weight: 700; }
 .free-page #tools { --bg: var(--cream); background: var(--cream); padding-top: calc(var(--sec) - 2rem); }

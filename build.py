@@ -1686,8 +1686,8 @@ def page_free():
   <div class="lp-wrap lp-narrow calm-hero-text">
     <p class="lp-kicker">כלים חינמיים</p>
     <h1 class="lp-title"><span class="lp-title-glow" aria-hidden="true"></span>כלים חינמיים <br>להרגעה</h1>
-    <p class="lp-sub"><strong>כלים קצרים ופשוטים,</strong> לשמור בטלפון ולחזור אליהם ברגעים שקשה.</p>
-    <p class="free-extra">הרצאה בלייב, ערכת עזרה ראשונה, חוברות עבודה, טקס תשליך ומדיטציה מודרכת. <span class="lp-key">הכול ללא עלות.</span></p>
+    <p class="lp-sub"><strong>כלים קצרים ופשוטים, <br>לשמור בטלפון ולחזור אליהם ברגעים שקשה.</strong></p>
+    <p class="free-extra">הרצאה בלייב, ערכת עזרה ראשונה, חוברות עבודה, טקס תשליך ומדיטציה מודרכת. <br><span class="lp-key">הכול ללא עלות.</span></p>
   </div>
 </section>"""
     items = [card("על קוצים: הרצאה חינמית בזום", "/lectures/al-kotzim",
