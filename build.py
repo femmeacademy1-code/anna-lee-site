@@ -726,7 +726,7 @@ def page_about():
         media=media_photo("/static/img/lecture-chin.jpg", "אנה לי מילשטיין בקליניקה, מקשיבה", pos="56% 40%", slot="about"), variant="panel", ground=boho.ground_about(),
     )
     # 2. the story, in one reading column
-    story = f"""<section class="sec tone-auto"><div class="wrap"><div class="sec-body">
+    story = f"""<section class="sec tone-auto about-story"><div class="wrap"><div class="sec-body">
     <h2>איך הגעתי לכאן</h2>
     <p>כל חיי התמודדתי עם קושי עמוק בוויסות רגשי. חוויתי חרדות, חוסר שקט פנימי, תחושת חוסר ערך, התקפי זעם, בלבול וחיפוש עצמי בלתי נגמר – למרות שהכל נראה "בסדר מבחוץ". הרגשתי שאין מקום לכל מה שאני באמת מרגישה, שאין לי שפה פנימית שמכילה אותי.</p>
     <p>מתוך השבר הזה – ומתוך הכמיהה להבין את עצמי באמת – יצאתי למסע האישי שלי בעולם הטיפול, כמטופלת. זה היה מסע ארוך, כואב ועמוק, אבל דרכו גיליתי אפשרות חדשה לחיים.</p>

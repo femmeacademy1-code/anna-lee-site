@@ -334,3 +334,16 @@
 .contact-page #form .form-box { width: 100%; max-width: 38rem; text-align: start; }
 
 .dots { letter-spacing: .22em; }
+
+/* "how I got here": a deeper cream, a soft gradient from the head (desktop and phone) */
+.about-page .about-story { --bg: #F7EEE3; background: linear-gradient(180deg, var(--cream) 0, #F7EEE3 clamp(5rem, 10vw, 8rem), #F7EEE3 100%); padding-top: var(--sec); padding-bottom: calc(var(--sec) + 2rem); }
+.about-page .about-story::before { display: none; }
+.about-page .ph { padding-bottom: clamp(2rem, 4vw, 3rem); }
+
+/* phone */
+@media (max-width: 860px) {
+  .lp-site .hero .actions { justify-content: center; }
+  .free-page .cards { gap: 1rem; }
+  .free-page .cards > .card { flex: 0 0 100%; min-width: 0; width: 100%; }
+  .free-page #tools > .wrap { padding-inline: .75rem; }
+}
