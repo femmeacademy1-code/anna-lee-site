@@ -217,7 +217,25 @@
 .about-page .sec-body p { margin-inline: auto; }
 .about-page .sec-body .callout { text-align: center; margin-inline: auto; }
 /* "the first step is simply to talk": centred, the lotus above */
-.about-page .cta .cta-lotus { display: block; width: 3.4rem; height: 3.4rem; margin: 0 auto 1rem; }
-.about-page .cta .cta-lotus svg { width: 100%; height: 100%; }
+.cta-lotus { display: block; width: 3.4rem; height: 3.4rem; margin: 0 auto 1rem; }
+.cta-lotus svg { width: 100%; height: 100%; }
 .lp-site .cta, .lp-site .cta h2, .lp-site .cta p { text-align: center; }
 .lp-site .cta h2, .lp-site .cta p { margin-inline: auto; }
+
+/* ---------- "מפגשים בקליניקה" ---------- */
+/* the head is cream; "who is the therapy for" is a deeper cream, with a soft gradient between them (as on the home page), and more air below it */
+.therapy-page .therapy-who { --bg: #F7EEE3; background: linear-gradient(180deg, var(--cream) 0, #F7EEE3 clamp(5rem, 10vw, 8rem), #F7EEE3 100%); padding-top: var(--sec); padding-bottom: calc(var(--sec) + clamp(2rem, 5vw, 3.5rem)); }
+.therapy-page .therapy-who::before { display: none; }
+.therapy-page .ph { padding-bottom: clamp(2rem, 4vw, 3rem); }
+.therapy-page .therapy-who .sec-body, .therapy-page #how .sec-body, .therapy-page .sec:has(.cta-lotus) .sec-body { text-align: center; max-width: 44rem; margin-inline: auto; }
+.therapy-page .therapy-who .sec-body p, .therapy-page .sec:has(.cta-lotus) .sec-body p { margin-inline: auto; }
+.therapy-page .therapy-who .callout { text-align: center; margin-inline: auto; }
+/* "about the method": centred, the lotus above */
+.therapy-page .sec-head:has(.cta-lotus) { text-align: center; }
+/* the general notes under the steps and the prices: in the middle */
+.therapy-page .sec .fine { text-align: center; margin-inline: auto; max-width: 44rem; }
+/* the introductory call: everything in the middle, the form below the text */
+.therapy-page #form .contact-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 1.6rem; }
+.therapy-page #form .contact-grid > div:first-child { max-width: 38rem; }
+.therapy-page #form .contact-lines { justify-items: center; }
+.therapy-page #form .form-box { width: 100%; max-width: 38rem; text-align: start; }

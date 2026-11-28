@@ -815,8 +815,10 @@ def page_therapy():
         "/therapy",
         "טיפול רגשי בהרצליה ובזום",
         "טיפול רגשי פרטני לנשים ולגברים עם חרדה, הצפה וקושי בוויסות. מפגש של 60 דקות, שיחת היכרות ללא עלות.",
-        head + assemble(who, how, meeting, process, details, questions, form),
-        active="/therapy",
+        head + assemble(who.replace('class="sec tone-auto"', 'class="sec tone-auto therapy-who"', 1),
+                        how.replace('<div class="sec-head">', f'<div class="sec-head"><span class="cta-lotus" aria-hidden="true">{LP_MARK}</span>', 1),
+                        meeting, process, details, questions, form),
+        active="/therapy", body_class="therapy-page",
     )
 
 
