@@ -283,7 +283,8 @@
 .lectures-page .workshops-hero .lp-title { font-size: clamp(2.6rem, 6.4vw, 4.8rem); }
 .lectures-page #free { --bg: var(--cream); background: var(--cream); padding-top: calc(var(--sec) - 2rem); }
 .lectures-page #free::before { display: none; }
-.lectures-page .cards { max-width: 26rem; margin-inline: auto; grid-template-columns: minmax(0, 1fr); }
+.lectures-page .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+@media (max-width: 860px) { .lectures-page .cards { grid-template-columns: minmax(0, 1fr); } }
 .lectures-page .sec-head { margin-bottom: 1.4rem; }
 .lectures-page #pressure .sec-body, .lectures-page #education .sec-body { text-align: center; margin-inline: auto; }
 .lectures-page #pressure .sec-body > p, .lectures-page #education .sec-body > p { margin-inline: auto; max-width: 40rem; }
@@ -294,3 +295,9 @@
 .lectures-page #request .contact-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 1.6rem; }
 .lectures-page #request .contact-grid > div:first-child { max-width: 38rem; }
 .lectures-page #request .form-box { width: 100%; max-width: 38rem; text-align: start; }
+
+.lectures-page .calm-round { margin: 1.8rem auto 0; }
+.lectures-page .edu-note { max-width: 34rem; margin: 3.4rem auto 0; text-align: center; }
+.lectures-page .edu-note .lp-hand { margin: 0 auto; max-width: none; }
+.lectures-page .edu-go { margin-top: 1.4rem; }
+.lectures-page .card .meta { margin-top: .2rem; }

@@ -1317,10 +1317,13 @@ def page_lectures():
   </div>
 </section>"""
     kotzim = LECTURES[0]
-    free = sec("", cards([card(f"{kotzim['name']}: {kotzim['title']}", f"/lectures/{kotzim['slug']}", E(kotzim["summary"]),
-                              meta=f'{E(kotzim["meta"])}, {LECTURE_WHEN}', mark=kotzim_mark("lectures"),
-                              link="להרשמה חינמית", tint="event on-deep")]), wide=True, hid="free")
-    pr = LECTURES[1]
+    pr, ed = LECTURES[1], LECTURES[2]
+    free = sec("", cards([
+        card(f"{kotzim['name']}: {kotzim['title']}", f"/lectures/{kotzim['slug']}", E(kotzim["summary"]),
+             meta=f'{E(kotzim["meta"])}, {LECTURE_WHEN}', mark=kotzim_mark("lectures"), link="להרשמה חינמית", tint="event on-deep"),
+        card(pr["title"], "#pressure", E(pr["summary"]), meta=E(pr["meta"]), link="לפרטים"),
+        card(ed["title"], "#education", E(ed["summary"]), meta=E(ed["meta"]), link="לפרטים"),
+    ]), wide=True, hid="free")
     pressure = sec(pr["title"], f"""<p>ההרצאה עוסקת בסטרס ובשחיקה, בהבנה של מה שקורה למערכת העצבים כשהעומס גדל, ובדרכים קצרות ומעשיות לחזור לתחושת יציבות ולריכוז.</p>"""
                    + callout("המטרה היא לא לבטל את הלחץ, אלא ללמוד לזהות אותו מוקדם, ולהתמודד איתו בלי שהוא ינהל את היום.")
                    + '<div class="lect-photo">' + print_photo("/static/img/meditation-hands-open.jpg", "אנה לי מילשטיין נושמת בעיניים עצומות, ידיים פתוחות", wide=True, pos="50% 40%", slot="work-under-pressure") + "</div>"
@@ -1338,9 +1341,11 @@ def page_lectures():
                        stretch=True),
                    kicker="הרצאה לארגונים", hid="pressure", center=True, wide=True,
                    intro="הרצאה על סטרס, שחיקה, מערכת העצבים וכלים מעשיים להתמודדות בחיי העבודה.")
-    ed = LECTURES[2]
-    education = sec("הרצאה וסדנה לצוותי חינוך", """<p>ההרצאה והסדנה מיועדות לצוותי חינוך, ועוסקות בשחיקה, בוויסות רגשי ובכלים קצרים שאפשר ליישם בתוך יום העבודה.</p>
-<p>הפרטים, כולל המועד, המשך והמחיר, יעודכנו בקרוב. אפשר להשאיר פרטים עכשיו, ואחזור אלייך.</p>""",
+    education = sec("הרצאה וסדנה לצוותי חינוך", """<p>ההרצאה והסדנה מיועדות לצוותי חינוך, ועוסקות בשחיקה, בוויסות רגשי ובכלים קצרים שאפשר ליישם בתוך יום העבודה.</p>"""
+                    + '<span class="calm-round"><img src="/static/img/meditation-seated.jpg" alt="אנה לי מילשטיין יושבת בנשימה ושקט" width="900" height="900" loading="lazy"></span>'
+                    + '<div class="lp-note edu-note"><span class="lp-note-flower" aria-hidden="true">' + LP_MARK + '</span>'
+                    + '<p class="lp-hand">הפרטים, כולל המועד, המשך והמחיר, יעודכנו בקרוב. <br>אפשר להשאיר פרטים עכשיו, ואחזור אלייך.</p></div>'
+                    + '<p class="edu-go"><a class="btn" href="#request">להשארת פרטים</a></p>',
                     kicker=E(ed["meta"]), hid="education", center=True,
                     intro="שחיקה, ויסות רגשי וכלים מעשיים להתמודדות עם עומס בתוך הצוות.")
     form = form_sec("בקשת פרטים והצעת מחיר", "<p>ספרי לי על הארגון ועל הקהל, ואחזור אלייך עם הצעה מתאימה.</p>",
