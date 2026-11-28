@@ -753,7 +753,8 @@ def page_about():
         ]) + "<p>בתהליך הטיפולי שלי אני מלווה נשים במסע רגשי עמוק של חיבור וריפוי, באמצעות שיח, טכניקות גופניות, נשימות מודעות, עבודה אנרגטית ותמיכה בדמיון מודרך.</p></div>",
     ), wide=True)
     return layout("/about", "נעים להכיר", "הסיפור האישי של אנה לי מילשטיין, ההשכלה והרקע המקצועי.",
-                  head + assemble(story, learning, cta_sec()), active="/about")
+                  head + assemble(story, learning, cta_sec().replace('<div class="wrap">', f'<div class="wrap"><span class="cta-lotus" aria-hidden="true">{LP_MARK}</span>', 1)),
+                  active="/about", body_class="about-page")
 
 
 def page_therapy():

@@ -206,3 +206,18 @@
 .lp-site .home-group h3 { margin-bottom: .3em; }
 .lp-site .home-group p { margin: 0 auto .4rem; }
 .lp-site .home-group .actions { justify-content: center; margin-top: .9rem; }
+
+/* ---------- "נעים להכיר" ---------- */
+/* the opening sentence in a soft frame, like the quotes of the landing pages */
+.about-page .ph .lead { max-width: 40rem; margin: 1.4rem auto 1.2rem; padding: clamp(1.3rem, 3vw, 1.9rem) clamp(1.4rem, 4vw, 2.5rem); border-radius: 40px 16px 40px 16px; position: relative;
+  background: linear-gradient(140deg, rgba(255, 252, 248, .95), rgba(248, 230, 214, .8)); box-shadow: 0 26px 44px -32px rgba(110, 66, 48, .5), inset 0 0 0 1px rgba(255, 255, 255, .7); }
+.about-page .ph .lead::before { content: ""; position: absolute; inset: 7px; border-radius: 34px 11px 34px 11px; border: 1.5px dashed rgba(176, 111, 79, .35); pointer-events: none; }
+/* "how I got here": everything in the middle */
+.about-page .sec-body { text-align: center; max-width: 44rem; }
+.about-page .sec-body p { margin-inline: auto; }
+.about-page .sec-body .callout { text-align: center; margin-inline: auto; }
+/* "the first step is simply to talk": centred, the lotus above */
+.about-page .cta .cta-lotus { display: block; width: 3.4rem; height: 3.4rem; margin: 0 auto 1rem; }
+.about-page .cta .cta-lotus svg { width: 100%; height: 100%; }
+.lp-site .cta, .lp-site .cta h2, .lp-site .cta p { text-align: center; }
+.lp-site .cta h2, .lp-site .cta p { margin-inline: auto; }
