@@ -209,9 +209,9 @@
 
 /* ---------- "נעים להכיר" ---------- */
 /* the opening sentence in a soft frame, like the quotes of the landing pages */
-.about-page .ph .lead { max-width: 40rem; margin: 1.4rem auto 1.2rem; padding: clamp(1.3rem, 3vw, 1.9rem) clamp(1.4rem, 4vw, 2.5rem); border-radius: 40px 16px 40px 16px; position: relative;
+.about-page .ph .lead, .breath-page .ph .lead { max-width: 40rem; margin: 1.4rem auto 1.2rem; padding: clamp(1.3rem, 3vw, 1.9rem) clamp(1.4rem, 4vw, 2.5rem); border-radius: 40px 16px 40px 16px; position: relative;
   background: linear-gradient(140deg, rgba(255, 252, 248, .95), rgba(248, 230, 214, .8)); box-shadow: 0 26px 44px -32px rgba(110, 66, 48, .5), inset 0 0 0 1px rgba(255, 255, 255, .7); }
-.about-page .ph .lead::before { content: ""; position: absolute; inset: 7px; border-radius: 34px 11px 34px 11px; border: 1.5px dashed rgba(176, 111, 79, .35); pointer-events: none; }
+.about-page .ph .lead::before, .breath-page .ph .lead::before { content: ""; position: absolute; inset: 7px; border-radius: 34px 11px 34px 11px; border: 1.5px dashed rgba(176, 111, 79, .35); pointer-events: none; }
 /* "how I got here": everything in the middle */
 .about-page .sec-body { text-align: center; max-width: 44rem; }
 .about-page .sec-body p { margin-inline: auto; }
@@ -235,7 +235,23 @@
 /* the general notes under the steps and the prices: in the middle */
 .therapy-page .sec .fine { text-align: center; margin-inline: auto; max-width: 44rem; }
 /* the introductory call: everything in the middle, the form below the text */
-.therapy-page #form .contact-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 1.6rem; }
-.therapy-page #form .contact-grid > div:first-child { max-width: 38rem; }
-.therapy-page #form .contact-lines { justify-items: center; }
-.therapy-page #form .form-box { width: 100%; max-width: 38rem; text-align: start; }
+.therapy-page #form .contact-grid , .breath-page #form .contact-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 1.6rem; }
+.therapy-page #form .contact-grid > div:first-child , .breath-page #form .contact-grid > div:first-child { max-width: 38rem; }
+.therapy-page #form .contact-lines , .breath-page #form .contact-lines { justify-items: center; }
+.therapy-page #form .form-box , .breath-page #form .form-box { width: 100%; max-width: 38rem; text-align: start; }
+
+/* ---------- "ריברסינג" ---------- */
+.breath-page .ph { padding-bottom: clamp(2rem, 4vw, 3rem); }
+/* "so what is breathwork": centred, a gradient from the head into a deeper cream */
+.breath-page .breath-what { --bg: #F7EEE3; background: linear-gradient(180deg, var(--cream) 0, #F7EEE3 clamp(5rem, 10vw, 8rem), #F7EEE3 100%); padding-top: var(--sec); padding-bottom: calc(var(--sec) + clamp(2rem, 5vw, 3.5rem)); }
+.breath-page .breath-what::before { display: none; }
+.breath-page .breath-what .sec-body { text-align: center; max-width: 44rem; margin-inline: auto; }
+.breath-page .breath-what .sec-body p { margin-inline: auto; }
+.breath-page .breath-what .callout { text-align: center; margin-inline: auto; }
+/* "nice to meet you": the text in the middle, her photograph cut out and melting at the edges, as on "על קוצים" */
+.breath-page .breath-about-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; max-width: 62rem; margin-inline: auto; }
+.breath-page .breath-about-text { text-align: center; }
+.breath-page .breath-about-text p { margin-inline: auto; }
+.breath-page .lp-about-media { position: relative; display: flex; justify-content: center; }
+.breath-page .lp-sticker-sm { max-width: 23rem; }
+@media (max-width: 860px) { .breath-page .breath-about-grid { grid-template-columns: minmax(0, 1fr); } .breath-page .lp-about-media { order: -1; } .breath-page .lp-sticker-sm { max-width: 16rem; } }

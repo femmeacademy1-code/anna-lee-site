@@ -857,15 +857,19 @@ def page_breathwork():
             "נשים בהריון", "לחץ תוך עיני (גלאוקומה)", "אבחנות פסיכיאטריות מסוימות", "התמודדות עם מחלת סרטן"])
             + '<p class="fine">ההתאמה לתהליך נבדקת מראש בשיחת ההיכרות. הרשימה אינה תחליף לייעוץ רפואי. אם יש מצב רפואי או נפשי רלוונטי, יש להתייעץ עם הגורם המטפל לפני המפגש.</p>', "clay"),
         stretch=True), hid="fit", wide=True)
-    about = sec("נעים להכיר", """<p>אני משלבת בעבודה שלי שיח טיפולי עם כלים מעולמות הגוף, הנשימה, מערכת העצבים, מיינדפולנס וגישות טיפוליות נוספות.</p>
-<p>העבודה שלי מבוססת על מקצועיות, קבלה, התאמה אישית והקשבה לקצב של מי שנמצאת מולי. מקום לגוף. מקום לרגש. מקום לקצב שלך.</p>""")
+    about = f"""<section class="sec tone-auto breath-about" id="about"><div class="wrap"><div class="breath-about-grid">
+  <div class="breath-about-text"><h2>נעים להכיר</h2><p>אני משלבת בעבודה שלי שיח טיפולי עם כלים מעולמות הגוף, הנשימה, מערכת העצבים, מיינדפולנס וגישות טיפוליות נוספות.</p>
+<p>העבודה שלי מבוססת על מקצועיות, קבלה, התאמה אישית והקשבה לקצב של מי שנמצאת מולי. מקום לגוף. מקום לרגש. מקום לקצב שלך.</p></div>
+  <div class="lp-about-media"><span class="lp-glow lp-glow-about" aria-hidden="true"></span>
+    <img class="lp-sticker lp-sticker-sm" src="/static/img/anna-seated-cutout.png" alt="אנה לי מילשטיין יושבת בקליניקה" width="1035" height="1275" loading="lazy"></div>
+</div></div></section>"""
     form = form_sec("הצעד הראשון הוא פשוט לדבר", "<p>אפשר להשאיר פרטים ואחזור אלייך עד 48 שעות לתיאום שיחת היכרות של כ-20 דקות, ללא עלות. בשיחה תוכלי לספר לי בקצרה מה מביא אותך, לשאול שאלות ולבדוק יחד אם זה התהליך שמתאים לך.</p>", lead_form("breathwork"))
     return layout(
         "/breathwork",
         "ריברסינג ונשימה מעגלית בהרצליה",
         "ריברסינג ונשימה מעגלית בקליניקה בהרצליה. מפגש של 90 דקות, עם בדיקת התאמה מראש.",
-        head + assemble(what, session, prices, fit, about, form),
-        active="/breathwork",
+        head + assemble(what.replace('class="sec tone-auto"', 'class="sec tone-auto breath-what"', 1), session, prices, fit, about, form),
+        active="/breathwork", body_class="breath-page",
     )
 
 
