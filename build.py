@@ -901,7 +901,7 @@ def page_workshops():
              mark=card_art(p["slug"]))
         for p in PRODUCTS
     ]), wide=True, hid="now", center=True)
-    later = sec("בהמשך..", box(rings_list(["סדנאות נשימה", "סדנאות ייעודיות לנשים", "קורסים מקצועיים למטפלים"])
+    later = sec("ובהמשך..", box(rings_list(["סדנאות נשימה", "סדנאות ייעודיות לנשים", "קורסים מקצועיים למטפלים"])
                             + '<p><a class="more" href="/free">לכלים החינמיים</a></p>'), center=True)
     later = later.replace('<div class="sec-head center">', f'<div class="sec-head center"><span class="cta-lotus" aria-hidden="true">{LP_MARK}</span>', 1)
     return layout(
@@ -1623,15 +1623,17 @@ def page_article_template():
 def page_contact():
     wa = whatsapp_link()
     wa_btn = f'<a class="btn ghost" href="{E(wa)}" rel="noopener">לשלוח הודעה בוואטסאפ</a>' if wa else ""
+    # the photo comes right under the "introductory call" sentence, and the chips and the WhatsApp button under the photo
     head = page_head(
         "יצירת קשר", "שיחת היכרות",
         lead=f"שיחת היכרות של כ-{CFG['intro_call_minutes']} דקות, ללא עלות. אחזור אלייך בתוך {E(CFG['response_time'])}.",
-        extra=chips([f"קליניקה ב{E(CFG['clinic_location'])}", "או בזום", "ללא עלות"]) + f'<div class="actions">{wa_btn}</div>',
         media=media_photo("/static/img/about-chair.jpg", "אנה לי מילשטיין יושבת בכורסה בקליניקה", pos="50% 30%", slot="contact"), variant="panel", ground=boho.ground_contact(),
     )
+    loc = E(CFG["clinic_location"])
+    after = f'<div class="contact-after">{chips(["קליניקה ב" + loc, "או בזום", "ללא עלות"])}<div class="actions">{wa_btn}</div></div>'
     form = form_sec("השאירי פרטים", f"<p>אפשר גם להתקשר או לכתוב:</p>{contact_lines()}", lead_form("therapy", choose=True), hid="form")
     return layout("/contact", "יצירת קשר ושיחת היכרות", "השאירי פרטים לשיחת היכרות ללא עלות עם אנה לי מילשטיין.",
-                  head + form, active="/contact")
+                  head + after + form, active="/contact", body_class="contact-page")
 
 
 def page_tashlich():

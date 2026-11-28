@@ -322,3 +322,13 @@
 .community-page .workshops-hero { background: var(--cream); padding-bottom: clamp(7rem, 14vw, 11rem); }
 .community-page .calm-community { background: var(--cream); padding-top: calc(var(--sec) - 2rem); }
 .community-page .calm-community .calm-quote-box { margin-top: 1.6rem; }
+
+/* ---------- "צרו קשר" ---------- */
+.contact-page .ph { padding-bottom: 1rem; }
+.contact-page .contact-after { background: var(--cream); text-align: center; padding: 0 1rem clamp(3rem, 6vw, 4.5rem); }
+.contact-page .contact-after .chips { justify-content: center; margin-top: 0; }
+.contact-page .contact-after .actions { justify-content: center; margin-top: 1.2rem; }
+.contact-page #form .contact-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 1.6rem; }
+.contact-page #form .contact-grid > div:first-child { max-width: 38rem; }
+.contact-page #form .contact-lines { justify-items: center; }
+.contact-page #form .form-box { width: 100%; max-width: 38rem; text-align: start; }
