@@ -1681,12 +1681,15 @@ def page_tashlich():
 
 
 def page_free():
-    head = page_head(
-        "כלים חינמיים", "כלים חינמיים להרגעה",
-        lead="כלים קצרים ופשוטים, לשמור בטלפון ולחזור אליהם ברגעים שקשה.",
-        extra="<p>הרצאה בלייב, ערכת עזרה ראשונה, חוברות עבודה, טקס תשליך ומדיטציה מודרכת. הכול ללא עלות.</p>",
-        media=media_art(boho.free_head()),
-    )
+    head = f"""<section class="lp-sec lp-hero calm-hero workshops-hero">
+  <div class="calm-photo calm-photo-hero" style="--calm-photo:url(/static/img/free-hero.jpg);--pos:50% 50%" aria-hidden="true"></div>
+  <div class="lp-wrap lp-narrow calm-hero-text">
+    <p class="lp-kicker">כלים חינמיים</p>
+    <h1 class="lp-title"><span class="lp-title-glow" aria-hidden="true"></span>כלים חינמיים <br>להרגעה</h1>
+    <p class="lp-sub"><strong>כלים קצרים ופשוטים,</strong> לשמור בטלפון ולחזור אליהם ברגעים שקשה.</p>
+    <p class="free-extra">הרצאה בלייב, ערכת עזרה ראשונה, חוברות עבודה, טקס תשליך ומדיטציה מודרכת. <span class="lp-key">הכול ללא עלות.</span></p>
+  </div>
+</section>"""
     items = [card("על קוצים: הרצאה חינמית בזום", "/lectures/al-kotzim",
                   "למה הגוף שלך כל הזמן בכוננות, ואיך מפסיקים לפחד מהחרדה. 30 דקות בלייב, ובסוף ערכת ויסות לשמור בטלפון.",
                   meta=f"הרצאה בזום, {LECTURE_WHEN}", mark=kotzim_mark("free"), link="להרשמה", tint="event on-deep")]
@@ -1703,7 +1706,7 @@ def page_free():
     form = form_sec("לקבלת הכלים", "<p>הכלים נשלחים למייל שתמסרי. ההסכמה לתוכן שיווקי נפרדת ואופציונלית, ואינה נדרשת לקבלת הכלים.</p>",
                     lead_form("free", note_label="הערה (אופציונלי)", extra_select=options), hid="get")
     return layout("/free", "כלים חינמיים להרגעה", "ערכת עזרה ראשונה, חוברות עבודה, טקס תשליך ומדיטציה מודרכת. כלים חינמיים בנושא חרדה וויסות.",
-                  head + assemble(tools, form), active="/free")
+                  head + assemble(tools.replace('<section class="sec tone-auto">', '<section class="sec tone-auto" id="tools">', 1), form), active="/free", body_class="free-page")
 
 
 # The free files. After the form is sent, the visitor lands on the gift's own page,
