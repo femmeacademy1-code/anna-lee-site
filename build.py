@@ -112,7 +112,8 @@ def contact_lines():
 
 
 def lead_form(service, item="", note_label="מה הביא אותך לפנות עכשיו? (אופציונלי)", extra_select=None,
-              download="", register=False, button="שליחה", success="", next_page="", choose=False):
+              download="", register=False, button="שליחה", success="", next_page="", choose=False,
+              item_label="על איזה כלי?", item_required=False):
     """The one form of the site. register=True gives the short event registration:
     name and email, phone optional, no service menu."""
     attrs = ""
@@ -143,7 +144,7 @@ def lead_form(service, item="", note_label="מה הביא אותך לפנות ע
                 else f"<option>{E(o[0] if isinstance(o, tuple) else o)}</option>"
                 for o in extra_select)
             item_field = (
-                f'<div class="field"><label>על איזה כלי?<select name="item">'
+                f'<div class="field"><label>{E(item_label)}<select name="item"{" required" if item_required else ""}>'
                 f'<option value="">בחרי</option>{opts}</select></label></div>'
             )
         elif item:
@@ -1305,29 +1306,62 @@ def page_birth_workshop(p):
 
 
 def page_lectures():
-    head = page_head(
-        "הרצאות", "הרצאות שמביאות ידע וכלים לחיים",
-        lead="הרצאה חינמית לכל מי שמרגישה שהחרדה מנהלת אותה, והרצאות לארגונים ולצוותי חינוך על סטרס ושחיקה.",
-        media=media_art(boho.lectures()),
-    )
-    items = []
-    for l in LECTURES:
-        if l.get("free"):
-            items.append(card(f"{l['name']}: {l['title']}", f"/lectures/{l['slug']}", E(l["summary"]),
-                              meta=f'{E(l["meta"])}, {LECTURE_WHEN}', mark=kotzim_mark("lectures"), link="להרשמה חינמית", tint="event on-deep"))
-        else:
-            items.append(card(l["title"], f"/lectures/{l['slug']}", E(l["summary"]), meta=E(l["meta"]),
-                              mark=card_art(l["slug"])))
-    grid = sec("", cards(items), wide=True)
-    cta = cta_sec("רוצים הרצאה לארגון?", "ספרו לי על הארגון ועל הקהל, ואחזור אליכם עם הצעה מתאימה.",
-                  "/lectures/work-under-pressure#request", "לבקשת פרטים")
+    """All the lectures on one page: the free lecture, the lecture for organisations and the one for education teams
+    (the two sub-pages were merged into it), and one form where the lecture is chosen."""
+    head = f"""<section class="lp-sec lp-hero calm-hero workshops-hero">
+  <div class="calm-photo calm-photo-hero" style="--calm-photo:url(/static/img/calm-shore.jpg);--pos:50% 50%" aria-hidden="true"></div>
+  <div class="lp-wrap lp-narrow calm-hero-text">
+    <p class="lp-kicker">הרצאות</p>
+    <h1 class="lp-title"><span class="lp-title-glow" aria-hidden="true"></span>הרצאות שמביאות <br>ידע וכלים לחיים</h1>
+    <p class="lp-sub">הרצאה חינמית לכל מי שמרגישה שהחרדה מנהלת אותה, והרצאות לארגונים ולצוותי חינוך על סטרס ושחיקה.</p>
+  </div>
+</section>"""
+    kotzim = LECTURES[0]
+    free = sec("", cards([card(f"{kotzim['name']}: {kotzim['title']}", f"/lectures/{kotzim['slug']}", E(kotzim["summary"]),
+                              meta=f'{E(kotzim["meta"])}, {LECTURE_WHEN}', mark=kotzim_mark("lectures"),
+                              link="להרשמה חינמית", tint="event on-deep")]), wide=True, hid="free")
+    pr = LECTURES[1]
+    pressure = sec(pr["title"], f"""<p>ההרצאה עוסקת בסטרס ובשחיקה, בהבנה של מה שקורה למערכת העצבים כשהעומס גדל, ובדרכים קצרות ומעשיות לחזור לתחושת יציבות ולריכוז.</p>"""
+                   + callout("המטרה היא לא לבטל את הלחץ, אלא ללמוד לזהות אותו מוקדם, ולהתמודד איתו בלי שהוא ינהל את היום.")
+                   + '<div class="lect-photo">' + print_photo("/static/img/meditation-hands-open.jpg", "אנה לי מילשטיין נושמת בעיניים עצומות, ידיים פתוחות", wide=True, pos="50% 40%", slot="work-under-pressure") + "</div>"
+                   + duo(
+                       box("<h3>מה לוקחים מההרצאה</h3>" + rings_list([
+                           "זיהוי מוקדם של עומס ושחיקה",
+                           "הבנת השפעת הלחץ על הגוף ועל הריכוז",
+                           "כלים קצרים שאפשר ליישם בין 2 ל-5 דקות",
+                           "התמודדות עם מצבי לחץ ואי ודאות",
+                           "טיפוח חוסן אישי וארגוני",
+                       ])),
+                       box("""<h3>למי ההרצאה מתאימה</h3>
+<p>למנהלות משאבי אנוש, למנהלים, למוסדות חינוך ולארגונים שרוצים להביא לצוותים שלהם כלים להתמודדות עם עומס.</p>
+<p>גם לצוותי חינוך יש מקום להרצאה ולסדנה, בדגש על שחיקה, ויסות רגשי וכלים להתמודדות עם עומס.</p>"""),
+                       stretch=True),
+                   kicker="הרצאה לארגונים", hid="pressure", center=True, wide=True,
+                   intro="הרצאה על סטרס, שחיקה, מערכת העצבים וכלים מעשיים להתמודדות בחיי העבודה.")
+    ed = LECTURES[2]
+    education = sec("הרצאה וסדנה לצוותי חינוך", """<p>ההרצאה והסדנה מיועדות לצוותי חינוך, ועוסקות בשחיקה, בוויסות רגשי ובכלים קצרים שאפשר ליישם בתוך יום העבודה.</p>
+<p>הפרטים, כולל המועד, המשך והמחיר, יעודכנו בקרוב. אפשר להשאיר פרטים עכשיו, ואחזור אלייך.</p>""",
+                    kicker=E(ed["meta"]), hid="education", center=True,
+                    intro="שחיקה, ויסות רגשי וכלים מעשיים להתמודדות עם עומס בתוך הצוות.")
+    form = form_sec("בקשת פרטים והצעת מחיר", "<p>ספרי לי על הארגון ועל הקהל, ואחזור אלייך עם הצעה מתאימה.</p>",
+                    lead_form("lecture", extra_select=[pr["title"], ed["title"]], item_label="באיזו הרצאה את מתעניינת?", item_required=True,
+                              note_label="ספרי קצת על הארגון והקהל (אופציונלי)", button="שליחת בקשה"), hid="request")
     return layout(
         "/lectures",
         "הרצאות על חרדה, סטרס ושחיקה",
-        "הרצאה חינמית על חרדה בלייב, והרצאות לארגונים על סטרס, שחיקה וויסות מערכת העצבים.",
-        head + assemble(grid, cta),
-        active="/lectures",
+        "הרצאה חינמית על חרדה בלייב, והרצאות לארגונים ולצוותי חינוך על סטרס, שחיקה וויסות מערכת העצבים.",
+        head + assemble(free, pressure, education, form),
+        active="/lectures", body_class="lectures-page",
     )
+
+
+def page_lecture_redirect(l):
+    """The two old sub-pages are gone: an old link still opens the lectures page, at the right lecture."""
+    target = "/lectures#" + ("education" if l.get("edu") else "pressure")
+    return (f'<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>הרצאות | {E(CFG["site_name"])}</title>'
+            f'<meta name="robots" content="noindex"><link rel="canonical" href="{E(CFG["domain"].rstrip("/") + "/lectures")}">'
+            f'<meta http-equiv="refresh" content="0; url={target}"></head><body><p><a href="{target}">להרצאות</a></p>'
+            f'<script>location.replace("{target}")</script></body></html>')
 
 
 # Line drawings for the three steps of the lecture, in the hand colour of the page.
@@ -1953,7 +1987,7 @@ def build():
     write("workshops.html", page_workshops())
     write("lectures.html", page_lectures())
     for l in LECTURES:
-        write(f"lectures/{l['slug']}.html", page_free_lecture(l) if l["free"] else page_lecture(l))
+        write(f"lectures/{l['slug']}.html", page_free_lecture(l) if l["free"] else page_lecture_redirect(l))
     write("articles.html", page_articles())
     write("article.html", page_article_template())
     for a in ARTICLES:
@@ -1975,7 +2009,7 @@ def build():
     # sitemap and robots, only when the site is public
     urls = ["/", "/about", "/therapy", "/breathwork", "/workshops", "/lectures", "/articles", "/contact", "/free", "/community", "/tashlich", "/privacy", "/accessibility", "/terms"]
     urls += [f"/articles/{a['slug']}" for a in ARTICLES]
-    urls += [f"/lectures/{l['slug']}" for l in LECTURES]
+    urls += [f"/lectures/{l['slug']}" for l in LECTURES if l["free"]]
     urls += [f"/workshops/{p['slug']}" for p in PRODUCTS]
     base = CFG["domain"].rstrip("/")
     if not CFG["draft"]:

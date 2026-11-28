@@ -235,10 +235,10 @@
 /* the general notes under the steps and the prices: in the middle */
 .therapy-page .sec .fine { text-align: center; margin-inline: auto; max-width: 44rem; }
 /* the introductory call: everything in the middle, the form below the text */
-.therapy-page #form .contact-grid , .breath-page #form .contact-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 1.6rem; }
-.therapy-page #form .contact-grid > div:first-child , .breath-page #form .contact-grid > div:first-child { max-width: 38rem; }
-.therapy-page #form .contact-lines , .breath-page #form .contact-lines { justify-items: center; }
-.therapy-page #form .form-box , .breath-page #form .form-box { width: 100%; max-width: 38rem; text-align: start; }
+.therapy-page #form .contact-grid , .breath-page #form .contact-grid , .lectures-page #form .contact-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 1.6rem; }
+.therapy-page #form .contact-grid > div:first-child , .breath-page #form .contact-grid > div:first-child , .lectures-page #form .contact-grid > div:first-child { max-width: 38rem; }
+.therapy-page #form .contact-lines , .breath-page #form .contact-lines , .lectures-page #form .contact-lines { justify-items: center; }
+.therapy-page #form .form-box , .breath-page #form .form-box , .lectures-page #form .form-box { width: 100%; max-width: 38rem; text-align: start; }
 
 /* ---------- "ריברסינג" ---------- */
 .breath-page .ph { padding-bottom: clamp(2rem, 4vw, 3rem); }
@@ -274,3 +274,23 @@
 .workshops-page .workshops-hero { padding-bottom: clamp(7rem, 14vw, 11rem); }
 .workshops-page .workshops-hero .lp-title { font-size: clamp(2.6rem, 6.4vw, 4.8rem); }
 .workshops-page #now { padding-top: calc(var(--sec) - 2rem); }
+
+/* ---------- "הרצאות": all the lectures on one page ---------- */
+.lectures-page .workshops-hero { background: var(--cream); }
+.lectures-page .calm-photo-hero { --veil: radial-gradient(60% 65% at 50% 50%, rgba(251, 244, 236, .78), rgba(251, 244, 236, .45) 70%, rgba(251, 244, 236, .25));
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 clamp(5rem, 10vw, 8rem), #000 calc(100% - clamp(6rem, 12vw, 10rem)), transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 clamp(5rem, 10vw, 8rem), #000 calc(100% - clamp(6rem, 12vw, 10rem)), transparent 100%); }
+.lectures-page .workshops-hero { padding-bottom: clamp(7rem, 14vw, 11rem); }
+.lectures-page .workshops-hero .lp-title { font-size: clamp(2.6rem, 6.4vw, 4.8rem); }
+.lectures-page #free { --bg: var(--cream); background: var(--cream); padding-top: calc(var(--sec) - 2rem); }
+.lectures-page #free::before { display: none; }
+.lectures-page .cards { max-width: 26rem; margin-inline: auto; grid-template-columns: minmax(0, 1fr); }
+.lectures-page .sec-head { margin-bottom: 1.4rem; }
+.lectures-page #pressure .sec-body, .lectures-page #education .sec-body { text-align: center; margin-inline: auto; }
+.lectures-page #pressure .sec-body > p, .lectures-page #education .sec-body > p { margin-inline: auto; max-width: 40rem; }
+.lectures-page .callout { max-width: 40rem; margin: 1.4rem auto; text-align: center; }
+.lectures-page .lect-photo { max-width: 22rem; margin: 2rem auto; }
+.lectures-page .duo { text-align: start; margin-top: 1.5rem; }
+
+.lectures-page #request .contact-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 1.6rem; }
+.lectures-page #request .contact-grid > div:first-child { max-width: 38rem; }
+.lectures-page #request .form-box { width: 100%; max-width: 38rem; text-align: start; }

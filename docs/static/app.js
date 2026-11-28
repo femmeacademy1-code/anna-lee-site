@@ -45,7 +45,9 @@
       var phone = (data.get("phone") || "").toString().trim();
       var email = (data.get("email") || "").toString().trim();
       var problem = "";
+      var pick = form.querySelector("select[name=item][required]");
       if (name.length < 2) problem = "נא להזין שם.";
+      else if (pick && !pick.value) problem = "נא לבחור על איזו הרצאה את מתעניינת.";
       else if (!phone && !email) problem = "נא להזין טלפון או מייל, כדי שנוכל לחזור אלייך.";
       else if (phone && !PHONE.test(phone)) problem = "מספר הטלפון אינו נראה תקין.";
       else if (email && !EMAIL.test(email)) problem = "כתובת המייל אינה נראית תקינה.";
