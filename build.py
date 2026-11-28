@@ -1215,8 +1215,8 @@ def page_community():
         st = f"--calm-photo:url(/static/img/{name})" + (f";--pos:{pos}" if pos else "") + (f";--size:{size}" if size else "")
         return f'<div class="calm-photo {cls}" style="{st}" aria-hidden="true"></div>'
 
-    hero = f"""<section class="lp-sec lp-hero calm-hero">
-  {photo("calm-shore.jpg", "calm-photo-hero", "50% 50%")}
+    hero = f"""<section class="lp-sec lp-hero calm-hero workshops-hero">
+  {photo("community-hero.jpg", "calm-photo-hero", "50% 50%")}
   <div class="lp-wrap lp-narrow calm-hero-text">
     <p class="lp-kicker">קבוצת וואטסאפ שקטה</p>
     <h1 class="lp-title"><span class="lp-title-glow" aria-hidden="true"></span>הצטרפות לקהילה</h1>
@@ -1228,7 +1228,7 @@ def page_community():
   <div class="lp-wrap lp-narrow">
     <p class="lp-hand lp-hand-lg">מתווסתים פה עם אנה לי מילשטיין</p>
     <p>אני משתפת שם <span class="lp-key">ידע בגובה העיניים,</span> <span class="lp-key">תרגולים קצרים,</span> <span class="lp-key">כלים להתמודדות עם חרדה והצפה</span> ועדכונים על הרצאות וסדנאות.</p>
-    <p class="lp-hand lp-hand-xl">בלי רעש מיותר.</p>
+    <div class="lp-note calm-quote-box"><p class="lp-hand lp-hand-lg">בלי רעש מיותר.</p></div>
   </div>
 </section>"""
     form = lead_form("free", item="קהילת וואטסאפ שקטה", register=True, button="להצטרפות לקבוצה השקטה",
@@ -1243,8 +1243,8 @@ def page_community():
     return layout(
         "/community", "הצטרפות לקהילה: קבוצת וואטסאפ שקטה",
         "קבוצת וואטסאפ שקטה עם אנה לי מילשטיין: ידע בגובה העיניים, תרגולים קצרים, כלים להתמודדות עם חרדה והצפה ועדכונים על הרצאות וסדנאות.",
-        wave_sections([(hero, None, None), (about, "up", CALM_CREAM), (join, "up", CALM_PEACH)]),
-        active="/community", extra_head=f'<link rel="stylesheet" href="{asset("/static/landing.css")}">', body_class="lp lp-calm",
+        wave_sections([(hero, None, None), (about, None, None), (join, "up", CALM_PEACH)]),
+        active="/community", extra_head=f'<link rel="stylesheet" href="{asset("/static/landing.css")}">', body_class="lp lp-calm lp-site community-page",
     )
 
 

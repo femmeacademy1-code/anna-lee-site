@@ -259,8 +259,8 @@
 .hand-name { font-family: "Ploni Yad", "Ploni", cursive; font-weight: 400; color: var(--rose-deep); font-size: 1.15em; }
 
 /* ---------- "סדנאות" ---------- */
-.workshops-page .workshops-hero, .free-page .workshops-hero { background: var(--cream); }
-.workshops-page .calm-photo-hero, .free-page .calm-photo-hero { --veil: radial-gradient(60% 65% at 50% 50%, rgba(251, 244, 236, .78), rgba(251, 244, 236, .45) 70%, rgba(251, 244, 236, .25)); }
+.workshops-page .workshops-hero, .free-page .workshops-hero, .community-page .workshops-hero { background: var(--cream); }
+.workshops-page .calm-photo-hero, .free-page .calm-photo-hero, .community-page .calm-photo-hero { --veil: radial-gradient(60% 65% at 50% 50%, rgba(251, 244, 236, .78), rgba(251, 244, 236, .45) 70%, rgba(251, 244, 236, .25)); }
 /* the courses: cream, melting out of the photograph; the title in bold */
 .workshops-page #now { --bg: var(--cream); background: var(--cream); padding-top: var(--sec); }
 .workshops-page #now::before { display: none; }
@@ -270,9 +270,9 @@
 .workshops-page .sec-body > .box { width: fit-content; max-width: 100%; padding: 1.2rem 2rem 1.3rem; }
 .workshops-page .sec-body > .box .rings { margin-bottom: .8rem; }
 .workshops-page .sec-body > .box p { margin: 0; text-align: center; }
-.workshops-page .calm-photo-hero, .free-page .calm-photo-hero { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 clamp(5rem, 10vw, 8rem), #000 calc(100% - clamp(6rem, 12vw, 10rem)), transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 clamp(5rem, 10vw, 8rem), #000 calc(100% - clamp(6rem, 12vw, 10rem)), transparent 100%); }
-.workshops-page .workshops-hero, .free-page .workshops-hero { padding-bottom: clamp(7rem, 14vw, 11rem); }
-.workshops-page .workshops-hero .lp-title, .free-page .workshops-hero .lp-title { font-size: clamp(2.6rem, 6.4vw, 4.8rem); }
+.workshops-page .calm-photo-hero, .free-page .calm-photo-hero, .community-page .calm-photo-hero { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 clamp(5rem, 10vw, 8rem), #000 calc(100% - clamp(6rem, 12vw, 10rem)), transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 clamp(5rem, 10vw, 8rem), #000 calc(100% - clamp(6rem, 12vw, 10rem)), transparent 100%); }
+.workshops-page .workshops-hero, .free-page .workshops-hero, .community-page .workshops-hero { padding-bottom: clamp(7rem, 14vw, 11rem); }
+.workshops-page .workshops-hero .lp-title, .free-page .workshops-hero .lp-title, .community-page .workshops-hero .lp-title { font-size: clamp(2.6rem, 6.4vw, 4.8rem); }
 .workshops-page #now { padding-top: calc(var(--sec) - 2rem); }
 
 /* ---------- "הרצאות": all the lectures on one page ---------- */
@@ -317,3 +317,8 @@
 .free-page #get .form-box { width: 100%; max-width: 38rem; text-align: start; }
 .free-page .cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.15rem; }
 .free-page .cards > .card { flex: 0 1 calc((100% - 2.3rem) / 3); min-width: 15rem; }
+
+/* ---------- "הצטרפות לקהילה" ---------- */
+.community-page .workshops-hero { background: var(--cream); padding-bottom: clamp(7rem, 14vw, 11rem); }
+.community-page .calm-community { background: var(--cream); padding-top: calc(var(--sec) - 2rem); }
+.community-page .calm-community .calm-quote-box { margin-top: 1.6rem; }
