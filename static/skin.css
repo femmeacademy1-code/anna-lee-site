@@ -297,7 +297,10 @@
 .lectures-page #request .form-box { width: 100%; max-width: 38rem; text-align: start; }
 
 .lectures-page .calm-round { margin: 1.8rem auto 0; }
-.lectures-page .edu-note { max-width: 34rem; margin: 3.4rem auto 0; text-align: center; }
+.lectures-page .edu-note { max-width: 40rem; margin: 3.4rem auto 0; text-align: center; }
 .lectures-page .edu-note .lp-hand { margin: 0 auto; max-width: none; }
 .lectures-page .edu-go { margin-top: 1.4rem; }
 .lectures-page .card .meta { margin-top: .2rem; }
+.lectures-page .edu-small { margin: 1.6rem auto 0; max-width: 32rem; font-size: .9rem; text-align: center; }
+.lectures-page .edu-go { margin-top: 1rem; }
+.lectures-page .edu-note .lp-hand { font-size: clamp(1.4rem, 2.6vw, 1.8rem) !important; }

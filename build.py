@@ -1341,10 +1341,10 @@ def page_lectures():
                        stretch=True),
                    kicker="הרצאה לארגונים", hid="pressure", center=True, wide=True,
                    intro="הרצאה על סטרס, שחיקה, מערכת העצבים וכלים מעשיים להתמודדות בחיי העבודה.")
-    education = sec("הרצאה וסדנה לצוותי חינוך", """<p>ההרצאה והסדנה מיועדות לצוותי חינוך, ועוסקות בשחיקה, בוויסות רגשי ובכלים קצרים שאפשר ליישם בתוך יום העבודה.</p>"""
-                    + '<span class="calm-round"><img src="/static/img/meditation-seated.jpg" alt="אנה לי מילשטיין יושבת בנשימה ושקט" width="900" height="900" loading="lazy"></span>'
+    education = sec("הרצאה וסדנה לצוותי חינוך", '<span class="calm-round"><img src="/static/img/meditation-seated.jpg" alt="אנה לי מילשטיין יושבת בנשימה ושקט" width="900" height="900" loading="lazy"></span>'
                     + '<div class="lp-note edu-note"><span class="lp-note-flower" aria-hidden="true">' + LP_MARK + '</span>'
-                    + '<p class="lp-hand">הפרטים, כולל המועד, המשך והמחיר, יעודכנו בקרוב. <br>אפשר להשאיר פרטים עכשיו, ואחזור אלייך.</p></div>'
+                    + '<p class="lp-hand">ההרצאה והסדנה מיועדות לצוותי חינוך, <br>ועוסקות בשחיקה, בוויסות רגשי ובכלים קצרים <br>שאפשר ליישם בתוך יום העבודה.</p></div>'
+                    + '<p class="fine edu-small">הפרטים, כולל המועד, המשך והמחיר, יעודכנו בקרוב. <br>אפשר להשאיר פרטים עכשיו, ואחזור אלייך.</p>'
                     + '<p class="edu-go"><a class="btn" href="#request">להשארת פרטים</a></p>',
                     kicker=E(ed["meta"]), hid="education", center=True,
                     intro="שחיקה, ויסות רגשי וכלים מעשיים להתמודדות עם עומס בתוך הצוות.")
