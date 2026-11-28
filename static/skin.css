@@ -255,3 +255,5 @@
 .breath-page .lp-about-media { position: relative; display: flex; justify-content: center; }
 .breath-page .lp-sticker-sm { max-width: 23rem; }
 @media (max-width: 860px) { .breath-page .breath-about-grid { grid-template-columns: minmax(0, 1fr); } .breath-page .lp-about-media { order: -1; } .breath-page .lp-sticker-sm { max-width: 16rem; } }
+
+.hand-name { font-family: "Ploni Yad", "Ploni", cursive; font-weight: 400; color: var(--rose-deep); font-size: 1.15em; }

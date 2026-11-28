@@ -858,7 +858,7 @@ def page_breathwork():
             + '<p class="fine">ההתאמה לתהליך נבדקת מראש בשיחת ההיכרות. הרשימה אינה תחליף לייעוץ רפואי. אם יש מצב רפואי או נפשי רלוונטי, יש להתייעץ עם הגורם המטפל לפני המפגש.</p>', "clay"),
         stretch=True), hid="fit", wide=True)
     about = f"""<section class="sec tone-auto breath-about" id="about"><div class="wrap"><div class="breath-about-grid">
-  <div class="breath-about-text"><h2>נעים להכיר</h2><p>אני משלבת בעבודה שלי שיח טיפולי עם כלים מעולמות הגוף, הנשימה, מערכת העצבים, מיינדפולנס וגישות טיפוליות נוספות.</p>
+  <div class="breath-about-text"><h2>נעים להכיר, <span class="hand-name">אני אנה לי</span></h2><p>אני משלבת בעבודה שלי שיח טיפולי עם כלים מעולמות הגוף, הנשימה, מערכת העצבים, מיינדפולנס וגישות טיפוליות נוספות.</p>
 <p>העבודה שלי מבוססת על מקצועיות, קבלה, התאמה אישית והקשבה לקצב של מי שנמצאת מולי. מקום לגוף. מקום לרגש. מקום לקצב שלך.</p></div>
   <div class="lp-about-media"><span class="lp-glow lp-glow-about" aria-hidden="true"></span>
     <img class="lp-sticker lp-sticker-sm" src="/static/img/anna-seated-cutout.png" alt="אנה לי מילשטיין יושבת בקליניקה" width="1035" height="1275" loading="lazy"></div>
