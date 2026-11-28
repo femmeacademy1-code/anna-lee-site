@@ -886,24 +886,29 @@ PRODUCT_SKETCH = {"calm-in-the-storm": "meditation", "nervous-system-course": "w
 
 
 def page_workshops():
-    head = page_head(
-        "סדנאות וקורסים", "ללמוד, לתרגל, ולהרגיש פחות לבד",
-        lead="הסדנאות והקורסים הקבוצתיים מציגים את החרדה ומערכת העצבים, ומלמדים כלים מעשיים לוויסות.",
-        media=media_photo("/static/img/workshops-group.jpg", "סדנה קבוצתית תחת סככת קש: משתתפים שוכבים על מזרנים צבעוניים", wide=True, pos="50% 50%", slot="workshops"), variant="side wide", ground=boho.ground_workshops(),
-    )
-    items = sec("", cards([
+    """The workshops list. The opening is a photograph behind centred text, melting into cream (as on the community page)."""
+    head = f"""<section class="lp-sec lp-hero calm-hero workshops-hero">
+  <div class="calm-photo calm-photo-hero" style="--calm-photo:url(/static/img/workshops-hero.jpg);--pos:50% 50%" aria-hidden="true"></div>
+  <div class="lp-wrap lp-narrow calm-hero-text">
+    <p class="lp-kicker">סדנאות וקורסים</p>
+    <h1 class="lp-title"><span class="lp-title-glow" aria-hidden="true"></span>ללמוד, לתרגל, <br>ולהרגיש פחות לבד</h1>
+    <p class="lp-sub">הסדנאות והקורסים הקבוצתיים מציגים את החרדה ומערכת העצבים, ומלמדים כלים מעשיים לוויסות.</p>
+  </div>
+</section>"""
+    items = sec("מה שקורה עכשיו", cards([
         card(p["title"], f"/workshops/{p['slug']}", E(p["summary"]), meta=product_meta(p),
              mark=card_art(p["slug"]))
         for p in PRODUCTS
-    ]), wide=True)
-    later = sec("בהמשך", box(rings_list(["סדנאות נשימה", "סדנאות ייעודיות לנשים", "קורסים מקצועיים למטפלים"])
-                            + '<p><a class="more" href="/free">לכלים החינמיים</a></p>'))
+    ]), wide=True, hid="now", center=True)
+    later = sec("בהמשך..", box(rings_list(["סדנאות נשימה", "סדנאות ייעודיות לנשים", "קורסים מקצועיים למטפלים"])
+                            + '<p><a class="more" href="/free">לכלים החינמיים</a></p>'), center=True)
+    later = later.replace('<div class="sec-head center">', f'<div class="sec-head center"><span class="cta-lotus" aria-hidden="true">{LP_MARK}</span>', 1)
     return layout(
         "/workshops",
         "סדנאות וקורסים בנושא חרדה וויסות",
         "סדנאות וקורסים בנושא חרדה, ויסות מערכת העצבים וכלים מעשיים.",
         head + assemble(items, later),
-        active="/workshops",
+        active="/workshops", body_class="workshops-page",
     )
 
 
