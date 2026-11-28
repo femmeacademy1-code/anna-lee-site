@@ -691,19 +691,27 @@ def page_home():
   </div>
 </div></section>"""
 
-    community = sec("מתווסתים פה עם אנה לי מילשטיין",
-                    "<p>קבוצת וואטסאפ שקטה למי שרוצה להכיר את מערכת העצבים שלה קצת יותר טוב. בלי רעש מיותר.</p>"
-                    '<div class="actions"><a class="btn" href="/community">להצטרפות לקבוצה השקטה</a></div>',
-                    tone="light", center=True)
     wa_link = f'<p><a class="more" href="{E(wa)}" rel="noopener">לשיחה בוואטסאפ</a></p>' if wa else ""
-    contact = form_sec("ליצירת קשר",
-                       f"<p>הפגישות מתקיימות בהרצליה או בזום. אפשר להשאיר פרטים, ואחזור אלייך לתיאום שיחת היכרות של כ-20 דקות, ללא עלות.</p>{contact_lines()}{wa_link}",
-                       lead_form("therapy"))
+    # contact and the quiet group in one centred section, close together
+    contact = f"""<section class="sec tone-light home-contact" id="form"><div class="wrap">
+  <div class="home-contact-in">
+    <h2>ליצירת קשר</h2>
+    <p>הפגישות מתקיימות בהרצליה או בזום. אפשר להשאיר פרטים, ואחזור אלייך לתיאום שיחת היכרות של כ-20 דקות, ללא עלות.</p>
+    {contact_lines()}{wa_link}
+    {form_box(lead_form("therapy"))}
+    <div class="home-group">
+      <h3>מתווסתים פה עם אנה לי מילשטיין</h3>
+      <p>קבוצת וואטסאפ שקטה למי שרוצה להכיר את מערכת העצבים שלה קצת יותר טוב. בלי רעש מיותר.</p>
+      <div class="actions"><a class="btn" href="/community">להצטרפות לקבוצה השקטה</a></div>
+    </div>
+  </div>
+</div></section>"""
+    ways = ways.replace('class="sec tone-paper"', 'class="sec tone-paper ways-sec"', 1)
     return layout(
         "/",
         "טיפול רגשי ופסיכותרפיה הוליסטית בהרצליה ובזום",
         "טיפול רגשי לנשים ולגברים שמתמודדים עם חרדה, טראומה וקושי בוויסות רגשי. בהרצליה ובזום.",
-        hero + ways + feature + med + about + community + contact,
+        hero + ways + med + about + contact,
         active="/",
     )
 

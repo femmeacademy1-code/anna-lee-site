@@ -170,3 +170,39 @@
 /* the old drawings on the cards are gone (one palette, no clutter); the line of "על קוצים" stays */
 .lp-site .card .mark .card-art { display: none; }
 .lp-site .card .mark:not(:has(.kotzim-mark)) { display: none; }
+
+/* ---------- the home page ---------- */
+/* hero (cream) -> "how I work" (a slightly deeper cream): a soft gradient between them, no wave */
+.lp-site .ways-sec { --bg: #F7EEE3; background: linear-gradient(180deg, var(--cream) 0, #F7EEE3 clamp(5rem, 10vw, 8rem), #F7EEE3 100%); padding-top: var(--sec); }
+.lp-site .ways-sec::before { display: none; }
+.lp-site .hero { padding-bottom: clamp(3rem, 6vw, 4.5rem); }
+/* more air between each service's photo and its title */
+.lp-site .way-photo { margin-bottom: 1.1rem; }
+.lp-site .way h3 { margin-top: 2.4rem; }
+
+/* the guided meditation: everything centred */
+.lp-site .med .med-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 3.6rem; }
+.lp-site .med .med-text { max-width: 40rem; margin-inline: auto; }
+.lp-site .med .kicker, .lp-site .med .actions { justify-content: center; }
+.lp-site .med .spotify { margin-inline: auto; }
+.lp-site .med-art { margin-inline: auto; margin-bottom: 1rem; }
+
+/* "a little about me": centred in its section, her photo bigger */
+.lp-site .about-band { padding-block: clamp(4rem, 8vw, 6.5rem); }
+.lp-site .about-band .split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); max-width: 62rem; margin-inline: auto; align-items: center; gap: clamp(2rem, 5vw, 4rem); }
+.lp-site .about-band .split > .print { max-width: 21rem; }
+.lp-site .about-band .print img { aspect-ratio: 4 / 5; }
+.lp-site .about-band .split > div:not(.print) { text-align: center; }
+.lp-site .about-band .actions { justify-content: center; }
+@media (max-width: 860px) { .lp-site .about-band .split { grid-template-columns: minmax(0, 1fr); } .lp-site .about-band .split > .print { max-width: 17rem; } }
+
+/* contact and the quiet group: one section, everything in the middle, close together */
+.lp-site .home-contact-in { max-width: 38rem; margin-inline: auto; text-align: center; }
+.lp-site .home-contact-in h2 { margin-bottom: .4em; }
+.lp-site .home-contact-in > p { margin-inline: auto; }
+.lp-site .home-contact-in .contact-lines { justify-items: center; margin: .6rem 0; }
+.lp-site .home-contact-in .form-box { text-align: start; margin-top: 1.4rem; }
+.lp-site .home-group { margin-top: 1.6rem; }
+.lp-site .home-group h3 { margin-bottom: .3em; }
+.lp-site .home-group p { margin: 0 auto .4rem; }
+.lp-site .home-group .actions { justify-content: center; margin-top: .9rem; }
