@@ -79,6 +79,9 @@
           var download = form.getAttribute("data-download");
           var chosen = form.querySelector("select[name=item] option:checked");
           var next = (chosen && chosen.getAttribute("data-next")) || form.getAttribute("data-next");
+          // a form with an early link (a benefit that ends on a date) sends to it until that moment, then to the normal link
+          var early = form.getAttribute("data-next-early"), until = Date.parse(form.getAttribute("data-early-until") || "");
+          if (early && until && Date.now() < until) next = early;
           form.reset();
           msg.className = "form-msg ok";
           msg.textContent = form.getAttribute("data-success") || res.j.message || "התקבל. נחזור אלייך בתוך 48 שעות.";
@@ -90,7 +93,7 @@
             link.click();
             link.remove();
           }
-          if (next) setTimeout(function () { location.href = next; }, 700);
+          if (next) setTimeout(function () { location.href = next; }, 1200);
         } else {
           msg.className = "form-msg err";
           msg.textContent = res.j.error || "אירעה תקלה. אפשר לנסות שוב בעוד רגע.";

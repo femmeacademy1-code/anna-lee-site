@@ -113,7 +113,7 @@ def contact_lines():
 
 def lead_form(service, item="", note_label="מה הביא אותך לפנות עכשיו? (אופציונלי)", extra_select=None,
               download="", register=False, button="שליחה", success="", next_page="", choose=False,
-              item_label="על איזה כלי?", item_required=False):
+              item_label="על איזה כלי?", item_required=False, next_early="", early_until=""):
     """The one form of the site. register=True gives the short event registration:
     name and email, phone optional, no service menu."""
     attrs = ""
@@ -123,6 +123,8 @@ def lead_form(service, item="", note_label="מה הביא אותך לפנות ע
         attrs += f' data-success="{E(success)}"'
     if next_page:
         attrs += f' data-next="{E(next_page)}"'
+    if next_early:
+        attrs += f' data-next-early="{E(next_early)}" data-early-until="{E(early_until)}"'
     if register:
         fields = f"""
   <div class="field half"><label>שם<input name="name" required autocomplete="name" minlength="2"></label></div>
@@ -1151,8 +1153,12 @@ def page_calm_landing(p):
     </div>
   </div>
 </section>"""
+    # after the details are saved (Brevo list 7) the visitor goes straight to payment (Morning): the benefit link until
+    # the end of Thursday 3.12.2026 (Israel time), the full-price link after it (decided in the browser, in static/app.js)
+    PAY_FULL, PAY_EARLY = "https://mrng.to/1QehNZhXve", "https://mrng.to/tOjO4Nr2xe"
     form = lead_form("workshop", item=title, register=True, button=CTA,
-                     success="קיבלתי את הפרטים שלך. אחזור אלייך עם פרטי ההרשמה והתשלום.")
+                     success="קיבלתי את הפרטים שלך. מעבירה אותך עכשיו לדף התשלום.",
+                     next_page=PAY_FULL, next_early=PAY_EARLY, early_until="2026-12-04T00:00:00+02:00")
     price = """<div class="calm-price" data-early-until="2026-12-04T00:00:00+02:00">
       <div class="calm-price-row">
         <p class="calm-price-box"><span class="calm-price-label">מחיר מלא לסדנה</span><span class="calm-price-full">189 ₪</span></p>
@@ -1173,7 +1179,7 @@ def page_calm_landing(p):
       <p class="lp-hand">מתלבטת? אני זמינה עבורך</p>
       <a class="lp-wa-btn" href="{whatsapp_link()}" target="_blank" rel="noopener">{WA_ICON}לשליחת הודעה בוואטסאפ</a>
     </div>
-    <p class="fine">אחזור אלייך עם פרטי ההרשמה והתשלום. <br>ההרשמה אינה מותנית באישור דיוור, ואפשר להסיר את עצמך מהרשימה בכל עת.</p>
+    <p class="fine">אחרי שליחת הפרטים תועברי לדף התשלום. <br>ההרשמה אינה מותנית באישור דיוור, ואפשר להסיר את עצמך מהרשימה בכל עת.</p>
     <div class="lp-wa">
       <p class="lp-hand">מתווסתים פה עם אנה לי מילשטיין</p>
       <p>קבוצת וואטסאפ שקטה למי שרוצה להכיר את מערכת העצבים שלה קצת יותר טוב. אני משתפת שם ידע בגובה העיניים, תרגולים קצרים, כלים להתמודדות עם חרדה והצפה ועדכונים על הרצאות וסדנאות. בלי רעש מיותר.</p>
