@@ -1291,8 +1291,8 @@ def page_birth_workshop(p):
   <div class="calm-photo calm-photo-hero" style="--calm-photo:url(/static/img/birth-hero.jpg);--pos:50% 45%" aria-hidden="true"></div>
   <div class="lp-wrap lp-narrow calm-hero-text">
     <h1 class="lp-title"><span class="lp-title-glow" aria-hidden="true"></span>סדנת ריברסינג לנשים אחרי לידה</h1>
-    <p class="lp-sub"><strong>מרחב לעצור, לפגוש את חוויית הלידה שלך ולתת מקום למה שנשאר בגוף וברגש, באמצעות נשימה מודעת וליווי מקצועי.</strong></p>
-    <p class="free-extra"><span class="lp-key">פרטי הסדנה יעודכנו בקרוב.</span> לפני ההרשמה יש שאלון התאמה ושיחה אישית.</p>
+    <p class="lp-sub"><strong>מרחב לעצור, לפגוש את חוויית הלידה שלך <br>ולתת מקום למה שנשאר בגוף וברגש, <br>באמצעות נשימה מודעת וליווי מקצועי.</strong></p>
+    <p class="free-extra"><span class="lp-key">פרטי הסדנה יעודכנו בקרוב.</span> <br>לפני ההרשמה יש שאלון התאמה ושיחה אישית.</p>
   </div>
 </section>
 <section class="lp-sec birth-open">@@WAVE@@<div class="lp-wrap lp-narrow">
