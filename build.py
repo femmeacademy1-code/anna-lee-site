@@ -710,11 +710,21 @@ def page_home():
   </div>
 </div></section>"""
     ways = ways.replace('class="sec tone-paper"', 'class="sec tone-paper ways-sec"', 1)
+    # the workshop in the spotlight, high on the page, before the services
+    calm_feature = f"""<section class="sec tone-paper calm-feature" id="calm-now"><div class="wrap">
+  <div class="calm-feature-box">
+    <span class="cta-lotus" aria-hidden="true">{LP_MARK}</span>
+    <p class="kicker">סדנת זום חווייתית · 27.12 · 20:30</p>
+    <h2>רגועה בעין הסערה</h2>
+    <p class="calm-feature-sub"><strong>החרדה לא חייבת לנהל אותך.</strong> <br>בואי נבין ביחד מה קורה לך בגוף ונלמד איך לתמוך בעצמנו.</p>
+    <div class="actions"><a class="btn" href="/workshops/calm-in-the-storm">לפרטים ולהרשמה</a></div>
+  </div>
+</div></section>"""
     return layout(
         "/",
         "טיפול רגשי ופסיכותרפיה הוליסטית בהרצליה ובזום",
         "טיפול רגשי לנשים ולגברים שמתמודדים עם חרדה, טראומה וקושי בוויסות רגשי. בהרצליה ובזום.",
-        hero + ways + med + about + contact,
+        hero + calm_feature + ways + med + about + contact,
         active="/",
     )
 
