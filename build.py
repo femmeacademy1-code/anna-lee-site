@@ -1723,7 +1723,7 @@ def page_free():
     tools = sec("", cards(items), wide=True)
     options = [(f["title"], GIFTS.get(f["slug"], {}).get("page", "")) for f in FREE if f["slug"] not in ("intro-lecture", "tashlich-ritual")]
     form = form_sec("לקבלת הכלים", "<p>הכלים נשלחים למייל שתמסרי. ההסכמה לתוכן שיווקי נפרדת ואופציונלית, ואינה נדרשת לקבלת הכלים.</p>",
-                    lead_form("free", note_label="הערה (אופציונלי)", extra_select=options, item_label="על איזה כלי? (חובה לבחור)", item_required=True, item_msg="נא לבחור איזה כלי את רוצה לקבל."), hid="get")
+                    lead_form("free", note_label="הערה (אופציונלי)", extra_select=options, item_label="איזה כלי תבחרו היום?", item_required=True, item_msg="נא לבחור איזה כלי את רוצה לקבל."), hid="get")
     return layout("/free", "כלים חינמיים להרגעה", "ערכת עזרה ראשונה, חוברות עבודה, טקס תשליך ומדיטציה מודרכת. כלים חינמיים בנושא חרדה וויסות.",
                   head + assemble(tools.replace('<section class="sec tone-auto">', '<section class="sec tone-auto" id="tools">', 1), form), active="/free", body_class="free-page")
 
