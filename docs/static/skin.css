@@ -406,3 +406,10 @@
 .tashlich-page .tash-about .lp-about-media { position: relative; display: flex; justify-content: center; }
 .tashlich-page .tash-about .lp-sticker-sm { max-width: 20rem; }
 @media (max-width: 860px) { .tashlich-page .tash-about { grid-template-columns: minmax(0, 1fr); } .tashlich-page .tash-about .lp-about-media { order: -1; } .tashlich-page .tash-about .lp-sticker-sm { max-width: 14rem; } }
+
+/* course page: "what you learn" list centred, the form stacked in the middle */
+.course-page .sec-body, .course-page .sec-head { text-align: center; }
+.course-page ul.rings { display: inline-block; text-align: start; margin-inline: auto; }
+.course-page #get .contact-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 1.6rem; }
+.course-page #get .contact-grid > div:first-child { max-width: 38rem; }
+.course-page #get .form-box { width: min(100%, 36rem); text-align: start; }
