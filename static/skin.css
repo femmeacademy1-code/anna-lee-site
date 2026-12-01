@@ -371,3 +371,20 @@
 .hidden-gift .kit-page { margin: 0; border-radius: 28px 12px 28px 12px; overflow: hidden; box-shadow: 0 24px 40px -28px rgba(110, 66, 48, .5); background: #fff; }
 .hidden-gift .kit-page img { width: 100%; height: auto; display: block; }
 .hidden-gift .kit-actions { justify-content: center; margin-top: 2rem; }
+
+/* ---------- "טקס תשליך" ---------- */
+.tashlich-page .sec-body { text-align: center; margin-inline: auto; max-width: 44rem; }
+.tashlich-page .sec-body.wide { max-width: 62rem; }
+.tashlich-page .sec-body > p { margin-inline: auto; }
+.tashlich-page .callout { max-width: 40rem; margin: 1.6rem auto 0; text-align: center; }
+.tashlich-page .rings { justify-items: start; text-align: start; max-width: 36rem; margin-inline: auto; }
+.tashlich-page .rings.two { max-width: 46rem; }
+.tashlich-page .sec-head { text-align: center; margin-inline: auto; }
+.tashlich-page .sec-head p { margin-inline: auto; }
+.tashlich-page .duo { text-align: start; }
+.tashlich-page .box h3 { text-align: center; }
+.tashlich-page .tone-light, .tashlich-page .tone-paper { }
+.tashlich-page #get .contact-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 1.6rem; }
+.tashlich-page #get .contact-grid > div:first-child { max-width: 38rem; }
+.tashlich-page #get .form-box { width: 100%; max-width: 38rem; text-align: start; }
+.tashlich-page #get .fine { text-align: center; }
