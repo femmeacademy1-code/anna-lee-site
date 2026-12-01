@@ -113,7 +113,7 @@ def contact_lines():
 
 def lead_form(service, item="", note_label="מה הביא אותך לפנות עכשיו? (אופציונלי)", extra_select=None,
               download="", register=False, button="שליחה", success="", next_page="", choose=False,
-              item_label="על איזה כלי?", item_required=False, next_early="", early_until=""):
+              item_label="על איזה כלי?", item_required=False, item_msg="", next_early="", early_until=""):
     """The one form of the site. register=True gives the short event registration:
     name and email, phone optional, no service menu."""
     attrs = ""
@@ -146,7 +146,7 @@ def lead_form(service, item="", note_label="מה הביא אותך לפנות ע
                 else f"<option>{E(o[0] if isinstance(o, tuple) else o)}</option>"
                 for o in extra_select)
             item_field = (
-                f'<div class="field"><label>{E(item_label)}<select name="item"{" required" if item_required else ""}>'
+                f'<div class="field"><label>{E(item_label)}<select name="item"{(" required data-msg=" + chr(34) + E(item_msg) + chr(34)) if item_required else ""}>'
                 f'<option value="">בחרי</option>{opts}</select></label></div>'
             )
         elif item:
@@ -1366,7 +1366,7 @@ def page_lectures():
                     kicker=E(ed["meta"]), hid="education", center=True,
                     intro="שחיקה, ויסות רגשי וכלים מעשיים להתמודדות עם עומס בתוך הצוות.")
     form = form_sec("בקשת פרטים והצעת מחיר", "<p>ספרי לי על הארגון ועל הקהל, ואחזור אלייך עם הצעה מתאימה.</p>",
-                    lead_form("lecture", extra_select=[pr["title"], ed["title"]], item_label="באיזו הרצאה את מתעניינת?", item_required=True,
+                    lead_form("lecture", extra_select=[pr["title"], ed["title"]], item_label="באיזו הרצאה את מתעניינת?", item_required=True, item_msg="נא לבחור על איזו הרצאה את מתעניינת.",
                               note_label="ספרי קצת על הארגון והקהל (אופציונלי)", button="שליחת בקשה"), hid="request")
     return layout(
         "/lectures",
@@ -1723,7 +1723,7 @@ def page_free():
     tools = sec("", cards(items), wide=True)
     options = [(f["title"], GIFTS.get(f["slug"], {}).get("page", "")) for f in FREE if f["slug"] not in ("intro-lecture", "tashlich-ritual")]
     form = form_sec("לקבלת הכלים", "<p>הכלים נשלחים למייל שתמסרי. ההסכמה לתוכן שיווקי נפרדת ואופציונלית, ואינה נדרשת לקבלת הכלים.</p>",
-                    lead_form("free", note_label="הערה (אופציונלי)", extra_select=options), hid="get")
+                    lead_form("free", note_label="הערה (אופציונלי)", extra_select=options, item_label="על איזה כלי? (חובה לבחור)", item_required=True, item_msg="נא לבחור איזה כלי את רוצה לקבל."), hid="get")
     return layout("/free", "כלים חינמיים להרגעה", "ערכת עזרה ראשונה, חוברות עבודה, טקס תשליך ומדיטציה מודרכת. כלים חינמיים בנושא חרדה וויסות.",
                   head + assemble(tools.replace('<section class="sec tone-auto">', '<section class="sec tone-auto" id="tools">', 1), form), active="/free", body_class="free-page")
 
