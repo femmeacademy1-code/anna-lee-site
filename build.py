@@ -1741,6 +1741,30 @@ GIFTS = {
 GIFT_ART = {"tashlich-ritual": boho.gift_tashlich, "first-aid-kit": boho.gift_kit}
 
 
+HIDDEN_GIFT = {"path": "/gift/first-aid-kit", "file": "first-aid-kit-for-others.pdf", "title": "ערכת עזרה ראשונה לסיוע לאדם אחר בזמן חרדה"}
+
+
+def page_hidden_gift():
+    """A page nobody finds by browsing (no menu, no sitemap, noindex): it holds the first-aid kit PDF, to be sent as a gift in an email."""
+    g = HIDDEN_GIFT
+    pdf = f"/static/files/{g['file']}"
+    head = f"""<section class="lp-sec lp-hero calm-hero workshops-hero">
+  <div class="calm-photo calm-photo-hero" style="--calm-photo:url(/static/img/free-hero.jpg);--pos:50% 50%" aria-hidden="true"></div>
+  <div class="lp-wrap lp-narrow calm-hero-text">
+    <p class="lp-kicker">מתנה</p>
+    <h1 class="lp-title"><span class="lp-title-glow" aria-hidden="true"></span>תודה, הערכה שלך כאן</h1>
+    <p class="lp-sub"><strong>{E(g["title"])}</strong></p>
+    <p class="free-extra">אפשר לפתוח אותה עכשיו, לשמור בטלפון, ולחזור אליה ברגע שצריך.</p>
+    <p><a class="lp-btn" href="{pdf}" target="_blank" rel="noopener">לפתיחת הקובץ</a></p>
+    <p class="gift-download"><a class="more" href="{pdf}" download>להורדה</a></p>
+  </div>
+</section>"""
+    pages = "".join(f'<figure class="kit-page"><img src="/static/img/kit-others-{i}.jpg" alt="{E(g["title"])}, עמוד {i} מתוך 4" loading="lazy" width="827" height="1170"></figure>' for i in range(1, 5))
+    view = sec("", f'<div class="kit-pages">{pages}</div><p class="actions kit-actions"><a class="btn" href="{pdf}" target="_blank" rel="noopener">לפתיחת הקובץ המלא</a><a class="more" href="{pdf}" download>להורדה</a></p>', tone="light", wide=True)
+    return layout(g["path"], g["title"], "ערכת עזרה ראשונה לסיוע לאדם אחר בזמן חרדה, מתנה מאנה לי מילשטיין.",
+                  head + view, active="/free", noindex=True, body_class="free-page hidden-gift")
+
+
 def page_gift(slug):
     g = GIFTS[slug]
     pdf = f"/static/files/{g['file']}"
@@ -2024,6 +2048,7 @@ def build():
     write("free.html", page_free())
     write("tashlich.html", page_tashlich())
     write("community.html", page_community())
+    write(HIDDEN_GIFT["path"].strip("/") + ".html", page_hidden_gift())
     for slug, g in GIFTS.items():
         write(g["page"].strip("/") + ".html", page_gift(slug))
     write("privacy.html", page_legal("/privacy", "מדיניות פרטיות", privacy_body()))

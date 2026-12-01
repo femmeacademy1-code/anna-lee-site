@@ -360,3 +360,14 @@
 .calm-feature-sub { margin: 0 auto .4rem; max-width: 30rem; font-size: 1.15rem; }
 .calm-feature-box .actions { justify-content: center; margin-top: 1.2rem; }
 .lp-site .ways-sec { padding-top: clamp(2rem, 4vw, 3rem); background: linear-gradient(180deg, var(--cream) 0, #F7EEE3 clamp(4rem, 8vw, 6rem), #F7EEE3 100%); }
+
+/* the hidden gift page */
+.hidden-gift .workshops-hero { padding-bottom: clamp(5rem, 10vw, 8rem); }
+.hidden-gift .gift-download { margin-top: .8rem; }
+.hidden-gift .calm-hero-text p { margin-inline: auto; }
+.hidden-gift .pdf-view { height: min(85vh, 70rem); }
+
+.hidden-gift .kit-pages { display: grid; gap: 1.4rem; max-width: 36rem; margin: 0 auto; }
+.hidden-gift .kit-page { margin: 0; border-radius: 28px 12px 28px 12px; overflow: hidden; box-shadow: 0 24px 40px -28px rgba(110, 66, 48, .5); background: #fff; }
+.hidden-gift .kit-page img { width: 100%; height: auto; display: block; }
+.hidden-gift .kit-actions { justify-content: center; margin-top: 2rem; }
