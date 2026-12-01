@@ -940,7 +940,7 @@ def page_course(p):
     who = sec("למי זה מתאים", f'<p class="course-audience">{E(p["audience"])}</p>')
     who = who.replace('<div class="sec-head">', f'<div class="sec-head"><span class="cta-lotus" aria-hidden="true">{LP_MARK}</span>', 1)
     learn = sec("מה לומדים", rings_list([E(x) for x in p["points"]]))
-    form = form_sec("להשאיר פרטים", "<p>אחזור אלייך עם פרטים על המועד והמחיר כשיתפרסמו.</p>", lead_form("workshop", item=p["title"]), hid="get")
+    form = form_sec("השאירי פרטים כאן ונתעדכן בקרוב", "<p>אחזור אלייך עם פרטים על המועד והמחיר כשיתפרסמו.</p>", lead_form("workshop", item=p["title"]), hid="get")
     return layout(f"/workshops/{p['slug']}", p["title"], p["summary"], head + assemble(who, learn, form),
                   active="/workshops", body_class="tashlich-page course-page")
 
