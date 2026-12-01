@@ -413,3 +413,26 @@
 .course-page #get .contact-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 1.6rem; }
 .course-page #get .contact-grid > div:first-child { max-width: 38rem; }
 .course-page #get .form-box { width: min(100%, 36rem); text-align: start; }
+
+/* birth workshop page: big title, the opening with a deeper beige fading in and out, everything centred */
+.birth-page .lp-title { font-size: clamp(3rem, 8vw, 6rem); line-height: 1.05; }
+.birth-page .birth-open { padding: clamp(5rem, 11vw, 8rem) 0; text-align: center; background: linear-gradient(180deg, #FBF6EF 0%, #EBD7C9 26%, #EBD7C9 74%, #FBF6EF 100%); }
+.birth-page .birth-open p { margin-inline: auto; max-width: 38rem; color: var(--lp-ink, #3A2620); }
+.birth-page .birth-open .tash-big { margin-bottom: .4rem; }
+.birth-page .birth-open-sub { font-size: clamp(1.3rem, 2.6vw, 1.7rem); }
+.birth-page .split { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+.birth-page .split > div:first-child { max-width: 30rem; }
+.birth-page .split > div { max-width: 44rem; }
+.birth-page .tiles { justify-content: center; text-align: center; }
+.birth-page .steps { text-align: center; }
+.birth-page .box { text-align: center; }
+.birth-page .box .rings { text-align: start; }
+.birth-page #get .contact-grid > div:first-child { max-width: 38rem; }
+.birth-page .tiles { grid-template-columns: repeat(3, minmax(0, 12rem)); justify-content: center; }
+@media (max-width: 640px) { .birth-page .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.birth-page .birth-open { position: relative; }
+.birth-page .callout, .birth-page .callout p { text-align: center; }
+.birth-page .birth-photo { position: relative; display: flex; justify-content: center; margin: 0 auto 1.5rem; }
+.birth-page .birth-photo .lp-sticker-sm { max-width: 17rem; position: relative; z-index: 1;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); }
+@media (max-width: 860px) { .birth-page .birth-photo .lp-sticker-sm { max-width: 13rem; } }
