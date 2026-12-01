@@ -388,3 +388,21 @@
 .tashlich-page #get .contact-grid > div:first-child { max-width: 38rem; }
 .tashlich-page #get .form-box { width: 100%; max-width: 38rem; text-align: start; }
 .tashlich-page #get .fine { text-align: center; }
+
+/* tashlich: the line "from what am I ready to part with", on its own and bigger */
+.tashlich-page .tash-big { font-family: "Ploni Yad", "Ploni", cursive; font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.25; color: var(--rose-deep); margin: .6rem auto 1rem; max-width: none; }
+.tashlich-page .tash-moment { display: inline-block; margin-top: .5rem; font-weight: 700; font-size: 1.12em; color: var(--heading); }
+/* "what awaits you": the photograph melts in from the left side, behind the content */
+.tashlich-page .tash-inside { position: relative; overflow: hidden; }
+.tashlich-page .tash-inside > .wrap { position: relative; z-index: 1; }
+.tashlich-page .tash-side { position: absolute; z-index: 0; left: 0; top: 0; bottom: 0; width: min(22vw, 20rem); pointer-events: none; opacity: .6;
+  background: url("/static/img/tashlich-side.jpg") 85% 60% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, rgba(0, 0, 0, .5) 55%, transparent 100%), linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%); -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(90deg, #000 0, rgba(0, 0, 0, .5) 55%, transparent 100%), linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%); mask-composite: intersect; }
+@media (max-width: 1100px) { .tashlich-page .tash-side { display: none; } }
+/* "nice to meet you": her boxes (she first) and her cut-out photograph fading at the edges */
+.tashlich-page .tash-about { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; text-align: start; }
+.tashlich-page .tash-about-boxes { display: grid; gap: 1.25rem; }
+.tashlich-page .tash-about .lp-about-media { position: relative; display: flex; justify-content: center; }
+.tashlich-page .tash-about .lp-sticker-sm { max-width: 20rem; }
+@media (max-width: 860px) { .tashlich-page .tash-about { grid-template-columns: minmax(0, 1fr); } .tashlich-page .tash-about .lp-about-media { order: -1; } .tashlich-page .tash-about .lp-sticker-sm { max-width: 14rem; } }
