@@ -926,11 +926,33 @@ def page_workshops():
     )
 
 
+def page_course(p):
+    """The deep course (anxiety and nervous-system regulation) in the new design, with the same touches as the
+    tashlich page: photo hero, a lotus over the opening, a photograph fading in from the side of the list. Text as in products.json."""
+    head = f"""<section class="lp-sec lp-hero calm-hero workshops-hero">
+  <div class="calm-photo calm-photo-hero" style="--calm-photo:url(/static/img/course-hero.jpg);--pos:50% 45%" aria-hidden="true"></div>
+  <div class="lp-wrap lp-narrow calm-hero-text">
+    <p class="lp-kicker"><a href="/workshops">סדנאות וקורסים</a></p>
+    <h1 class="lp-title"><span class="lp-title-glow" aria-hidden="true"></span>{E(p["title"])}</h1>
+    <p class="lp-sub"><strong>{E(p["summary"])}</strong></p>
+  </div>
+</section>"""
+    who = sec("למי זה מתאים", f'<p class="course-audience">{E(p["audience"])}</p>')
+    who = who.replace('<div class="sec-head">', f'<div class="sec-head"><span class="cta-lotus" aria-hidden="true">{LP_MARK}</span>', 1)
+    learn = sec("מה לומדים", rings_list([E(x) for x in p["points"]]))
+    learn = learn.replace('<section class="sec tone-auto"', '<section class="sec tone-auto tash-inside"', 1).replace('<div class="wrap">', '<div class="tash-side" aria-hidden="true"></div><div class="wrap">', 1)
+    form = form_sec("להשאיר פרטים", "<p>אחזור אלייך עם פרטים על המועד והמחיר כשיתפרסמו.</p>", lead_form("workshop", item=p["title"]))
+    return layout(f"/workshops/{p['slug']}", p["title"], p["summary"], head + assemble(who, learn, form),
+                  active="/workshops", body_class="tashlich-page course-page")
+
+
 def page_workshop(p):
     if p["slug"] == "rebirthing-after-birth":
         return page_birth_workshop(p)
     if p["slug"] == "calm-in-the-storm":
         return page_calm_landing(p)
+    if p["slug"] == "nervous-system-course":
+        return page_course(p)
     price = f"{p['price_ils']:,} ₪" if p.get("price_ils") else "המחיר יפורסם בקרוב"
     fl = ["סדנה" if p["kind"] == "workshop" else "קורס", price]
     if p.get("duration"):
