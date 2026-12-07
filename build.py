@@ -888,7 +888,7 @@ def page_breathwork():
 
 def product_meta(p):
     kind = "סדנה" if p["kind"] == "workshop" else "קורס"
-    status = "ההרשמה פתוחה" if p.get("status") == "open" else "הרשמה בקרוב"
+    status = "ההרשמה נפתחה" if p.get("status") == "open" else "הרשמה בקרוב"
     return f"{kind}, {status}"
 
 
@@ -956,7 +956,7 @@ def page_workshop(p):
     fl = ["סדנה" if p["kind"] == "workshop" else "קורס", price]
     if p.get("duration"):
         fl.append(E(p["duration"]))
-    fl.append("הרשמה בקרוב" if p.get("status") != "open" else "ההרשמה פתוחה")
+    fl.append("הרשמה בקרוב" if p.get("status") != "open" else "ההרשמה נפתחה")
     head = page_head(
         '<a href="/workshops">סדנאות וקורסים</a>', p["title"], lead=E(p["summary"]),
         media=(media_photo(*PRODUCT_PHOTO[p["slug"]], wide=True, slot=p["slug"]) if p["slug"] in PRODUCT_PHOTO
@@ -1057,7 +1057,7 @@ def page_calm_landing(p):
     (static/landing.css), with the site menu, but with its own character: five steps as a path,
     its own icons and a place of its own for the personal protocol. The copy comes from Anna Lee's
     brief (the docx of 19.11.2026) and her notes of 25.11.2026. Date: 27.12, 20:30. Price: 189 NIS,
-    150 NIS for early registration until Thursday 3.12.2026 (after that the page shows only 189)."""
+    150 NIS for early registration until Sunday 20.12.2026 (after that the page shows only 189)."""
     title = p["title"]
     CTA = "אני רוצה ללמוד איך לתמוך בעצמי"
 
@@ -1185,17 +1185,17 @@ def page_calm_landing(p):
   </div>
 </section>"""
     # after the details are saved (Brevo list 7) the visitor goes straight to payment (Morning): the benefit link until
-    # the end of Thursday 3.12.2026 (Israel time), the full-price link after it (decided in the browser, in static/app.js)
+    # the end of Sunday 20.12.2026 (Israel time), the full-price link after it (decided in the browser, in static/app.js)
     PAY_FULL, PAY_EARLY = "https://mrng.to/1QehNZhXve", "https://mrng.to/tOjO4Nr2xe"
     form = lead_form("workshop", item=title, register=True, button=CTA,
                      success="קיבלתי את הפרטים שלך. מעבירה אותך עכשיו לדף התשלום.",
-                     next_page=PAY_FULL, next_early=PAY_EARLY, early_until="2026-12-04T00:00:00+02:00")
-    price = """<div class="calm-price" data-early-until="2026-12-04T00:00:00+02:00">
+                     next_page=PAY_FULL, next_early=PAY_EARLY, early_until="2026-12-21T00:00:00+02:00")
+    price = """<div class="calm-price" data-early-until="2026-12-21T00:00:00+02:00">
       <div class="calm-price-row">
         <p class="calm-price-box"><span class="calm-price-label">מחיר מלא לסדנה</span><span class="calm-price-full">189 ₪</span></p>
         <p class="calm-price-box calm-price-early"><span class="calm-price-label">מחיר בהטבת הרשמה מוקדמת</span><span class="calm-price-now">150 ₪</span></p>
       </div>
-      <p class="calm-price-note">ההטבה בתוקף עד יום חמישי, 3.12.2026, כולל.</p>
+      <p class="calm-price-note">ההטבה בתוקף עד יום ראשון, 20.12.2026, כולל.</p>
     </div>
     <script>(function(){var e=document.querySelector(".calm-price");if(e&&Date.now()>=Date.parse(e.getAttribute("data-early-until")))e.classList.add("ended")})();</script>"""
     register = f"""<section class="lp-sec calm-register lp-register" id="register">
@@ -1286,13 +1286,26 @@ def page_community():
     )
 
 
+BIRTH_PRICE = """<p class="lp-when"><strong>8.1</strong><span aria-hidden="true">·</span><strong>10:00-12:30</strong></p>
+<div class="calm-price" data-early-until="2027-01-01T00:00:00+02:00">
+  <div class="calm-price-row">
+    <p class="calm-price-box"><span class="calm-price-label">מחיר מלא לסדנה</span><span class="calm-price-full">200 ₪</span></p>
+    <p class="calm-price-box calm-price-early"><span class="calm-price-label">מחיר בהטבת הרשמה מוקדמת</span><span class="calm-price-now">180 ₪</span></p>
+  </div>
+  <p class="calm-price-note">ההטבה בתוקף עד 31.12, כולל.</p>
+</div>
+<script>(function(){var e=document.querySelector(".birth-page .calm-price");if(e&&Date.now()>=Date.parse(e.getAttribute("data-early-until")))e.classList.add("ended")})();</script>
+"""
+
+
 def page_birth_workshop(p):
     head = """<section class="lp-sec lp-hero calm-hero workshops-hero">
   <div class="calm-photo calm-photo-hero" style="--calm-photo:url(/static/img/birth-hero.jpg);--pos:50% 45%" aria-hidden="true"></div>
   <div class="lp-wrap lp-narrow calm-hero-text">
     <h1 class="lp-title"><span class="lp-title-glow" aria-hidden="true"></span>סדנת ריברסינג לנשים אחרי לידה</h1>
     <p class="lp-sub"><strong>מרחב לעצור, לפגוש את חוויית הלידה שלך <br><span class="birth-hand">ולתת מקום למה שנשאר בגוף וברגש,</span> <br>באמצעות נשימה מודעת וליווי מקצועי.</strong></p>
-    <p class="free-extra"><span class="lp-key">פרטי הסדנה יעודכנו בקרוב.</span> <br>לפני ההרשמה יש שאלון התאמה ושיחה אישית.</p>
+    <p class="lp-when"><strong>8.1</strong><span aria-hidden="true">·</span><strong>10:00-12:30</strong></p>
+    <p class="free-extra">לפני ההרשמה יש שאלון התאמה ושיחה אישית.</p>
   </div>
 </section>
 <section class="lp-sec birth-open">@@WAVE@@<div class="lp-wrap lp-narrow">
@@ -1339,10 +1352,9 @@ def page_birth_workshop(p):
                 + "<p><strong class=\"key\">בסדנה אני מזמינה אותך להביא את חוויית הלידה שלך, בדיוק כפי שהיא.</strong></p>")
     about = about.replace('<div class="wrap">', '<div class="wrap"><div class="birth-photo lp-about-media"><span class="lp-glow lp-glow-about" aria-hidden="true"></span><img class="lp-sticker lp-sticker-sm" src="/static/img/anna-cutout.png" alt="אנה לי מילשטיין, ידיים על הלב" width="648" height="946" loading="lazy"></div>', 1)
     soon = "יעודכן בקרוב"
-    details = sec("לתת מקום גם לסיפור הלידה שלך.", tone="sage", body="<p><strong class=\"key\">כל הפרטים הטכניים יעודכנו בקרוב.</strong></p>"
-                  "<p>ההרשמה כוללת שאלון בריאות ושיחת התאמה אישית לפני אישור ההשתתפות.</p>", hid="details", wide=True)
+    details = sec("לתת מקום גם לסיפור הלידה שלך.", tone="sage", body=BIRTH_PRICE + "<p>ההרשמה כוללת שאלון בריאות ושיחת התאמה אישית לפני אישור ההשתתפות.</p>", hid="details", wide=True)
     form = form_sec("אני רוצה לתת מקום ללידה שלי",
-                    "<p>ההרשמה תיפתח בקרוב. אפשר להשאיר פרטים כבר עכשיו, ואחזור אלייך כשייקבע מועד, יחד עם שאלון ההתאמה.</p>",
+                    "<p>ההרשמה נפתחה. אפשר להשאיר פרטים ואחזור אלייך עם שאלון ההתאמה.</p>",
                     lead_form("workshop", item=p["title"], note_label="משהו שחשוב לך שאדע (אופציונלי)", button="להשארת פרטים"), hid="get")
     return layout(f"/workshops/{p['slug']}", p["title"], p["summary"],
                   head + assemble(room, breath, flow, fit, about, details, form), active="/workshops", body_class="tashlich-page birth-page")
