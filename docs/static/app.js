@@ -1,3 +1,20 @@
+// The Ploni font sets digits too tight: numbers in text set by script get the same small spacing (class "num") as the built pages
+function spaceNums(root) {
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [], n;
+  while ((n = w.nextNode())) if (/\d\d/.test(n.nodeValue) && !(n.parentNode.classList && n.parentNode.classList.contains("num"))) nodes.push(n);
+  nodes.forEach(function (t) {
+    var frag = document.createDocumentFragment(), s = t.nodeValue, re = /\d+(?:[.:,\/\-\u2013]\d+)*/g, last = 0, m;
+    while ((m = re.exec(s))) {
+      if (m[0].length < 2) continue;
+      frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+      var sp = document.createElement("span"); sp.className = "num"; sp.textContent = m[0]; frag.appendChild(sp);
+      last = m.index + m[0].length;
+    }
+    frag.appendChild(document.createTextNode(s.slice(last)));
+    t.parentNode.replaceChild(frag, t);
+  });
+}
+
 (function () {
   "use strict";
 
@@ -137,6 +154,7 @@
       if (a.category) el.querySelector(".tag").textContent = a.category;
       el.querySelector("h3 a").textContent = a.title;
       el.querySelector("p").textContent = a.excerpt || "";
+      spaceNums(el);
       return el;
     }
 
@@ -198,6 +216,7 @@
         el.innerHTML = '<h3><a href="/articles/' + encodeURIComponent(a.slug) + '"></a></h3><p></p><a class="more" href="/articles/' + encodeURIComponent(a.slug) + '">לקריאה</a>';
         el.querySelector("h3 a").textContent = a.title;
         el.querySelector("p").textContent = a.excerpt || "";
+        spaceNums(el);
         featured.appendChild(el);
       });
     }).catch(function () { featured.closest("section").hidden = true; });

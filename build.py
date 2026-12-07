@@ -453,7 +453,7 @@ def cta_sec(title="הצעד הראשון הוא פשוט לדבר", text="", hre
 
 
 _NUM = re.compile(r"\d+(?:[.:,/\-\u2013]\d+)*")
-_SKIP = re.compile(r"(<script\b.*?</script>|<style\b.*?</style>|<svg\b.*?</svg>|<[^>]+>)", re.S)
+_SKIP = re.compile(r"(<script\b.*?</script>|<style\b.*?</style>|<svg\b.*?</svg>|<[^>]+>|&#?[A-Za-z0-9]+;)", re.S)
 
 
 def space_numbers(html_):
