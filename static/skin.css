@@ -438,3 +438,8 @@
 @media (max-width: 860px) { .birth-page .birth-photo .lp-sticker-sm { max-width: 13rem; } }
 @media (min-width: 760px) { .birth-page .calm-hero-text { max-width: 62rem; } .birth-page .calm-hero .lp-title { white-space: nowrap; } }
 .birth-page .birth-hand { font-family: "Ploni Yad", "Ploni", cursive; font-weight: 400; color: #94455A; font-size: 1.22em; text-shadow: 0 0 14px rgba(255,250,244,.95); }
+
+/* kit landing: the preview of the kit's first page */
+.kit-landing .kit-preview { margin: 1.6rem auto 0; max-width: 26rem; border-radius: 28px 12px 28px 12px; overflow: hidden; box-shadow: 0 24px 40px -28px rgba(110, 66, 48, .5); background: #fff; }
+.kit-landing .kit-preview img { width: 100%; height: auto; display: block; }
+.kit-landing .kit-preview-note { margin: 1.2rem auto 0; text-align: center; max-width: 30rem; color: var(--lp-soft, #7A4F3A); }

@@ -569,7 +569,7 @@ def card_art(key):
     return f'<span class="card-art">{CARD_ART[key]()}</span>' if key in CARD_ART else ""
 
 
-FREE_LINKS = {"tashlich-ritual": ("/tashlich", "לפרטים ולקבלה")}
+FREE_LINKS = {"tashlich-ritual": ("/tashlich", "לפרטים ולקבלה"), "first-aid-kit": ("/first-aid-kit", "לפרטים ולקבלה")}
 
 
 # ---------- the free lecture ----------
@@ -1710,6 +1710,52 @@ def page_contact():
                   head + after + form, active="/contact", body_class="contact-page")
 
 
+FREE_TITLE_KIT = "ערכת עזרה ראשונה לסיוע לאדם אחר בזמן חרדה"
+
+
+def page_kit():
+    """Landing page of the free kit "first aid for helping another person in anxiety" (Brevo list 11). The kit itself is not on the site:
+    it is sent by an automation in Brevo. The page only gives a taste and a picture of the kit's first page. Copy: the kit's own wording."""
+    head = f"""<section class="lp-sec lp-hero calm-hero workshops-hero">
+  <div class="calm-photo calm-photo-hero" style="--calm-photo:url(/static/img/gift-hug.jpg);--pos:50% 40%" aria-hidden="true"></div>
+  <div class="lp-wrap lp-narrow calm-hero-text">
+    <p class="lp-kicker">ערכה חינמית</p>
+    <h1 class="lp-title"><span class="lp-title-glow" aria-hidden="true"></span>לא צריך לדעת <br>בדיוק מה להגיד</h1>
+    <p class="lp-sub"><strong>ערכת עזרה ראשונה לסיוע לאדם אחר בזמן חרדה</strong></p>
+    <p class="free-extra">כמה כלים פשוטים שיעזרו לך להיות שם עבורו. <br><span class="lp-key">הערכה תישלח אלייך למייל מיד לאחר ההרשמה.</span></p>
+    <p><a class="lp-btn" href="#get">לקבלת הערכה</a></p>
+  </div>
+</section>"""
+    why = sec("כשמישהו לידנו חווה חרדה, אנחנו לא תמיד יודעים מה לעשות", """<p>לפעמים מתוך רצון לעזור אנחנו מנסים להרגיע, להסביר או לפתור את המצב.</p>
+<p class="tash-big">אפשר להיות שם בלי לתקן הכול.</p>
+<p>הערכה נועדה לתת לך <span class='lp-key'>כמה כלים פשוטים שיעזרו לך להיות שם עבורו,</span> בלי להיבהל ובלי להרגיש שצריך לתקן הכול.</p>""")
+    why = why.replace('<div class="sec-head">', f'<div class="sec-head"><span class="cta-lotus" aria-hidden="true">{LP_MARK}</span>', 1)
+    inside = sec("מה מחכה לך בערכה", box(rings_list([
+        "זיהוי מצוקה: איך אפשר לזהות שמישהו נמצא בחרדה",
+        "נוכחות קרובה: לפעמים הדבר הכי משמעותי הוא פשוט להיות שם",
+        "עזרה בהתארגנות ובהתמצאות: לחזור בהדרגה לכאן ולעכשיו",
+        "חזרה לעשייה ולמסוגלות: גם בתוך החרדה אפשר לעזור לאדם להרגיש שיש לו בחירה",
+    ])) + callout("המטרה היא לא לשכנע את האדם שאין סיבה לחרדה, אלא לעזור לו להרגיש שהוא לא לבד."))
+    taste = f"""<section class="sec tone-auto kit-taste"><div class="wrap">
+  <div class="sec-head"><h2>טעימה מהערכה</h2><p>במקום ״תירגעי״, ״אני פה איתך״.</p></div>
+  <figure class="kit-preview"><img src="/static/img/kit-preview.jpg" alt="הדף הראשון של הערכה: לא צריך לדעת בדיוק מה להגיד, ערכת עזרה ראשונה לסיוע לאדם אחר בזמן חרדה" width="828" height="1170" loading="lazy"></figure>
+  <p class="kit-preview-note">זה הדף הראשון. הערכה המלאה, בת ארבעה עמודים, תישלח אלייך למייל.</p>
+</div></section>"""
+    about = sec("נעים להכיר", "", wide=True)
+    about = about.replace('<div class="sec-body wide"></div>', '<div class="sec-body wide"><div class="tash-about">'
+        '<div class="tash-about-boxes">' + box("""<h3>אנה לי מילשטיין</h3><p>פסיכותרפיסטית הוליסטית ומטפלת רגשית בנשים. בקליניקה שלי בהרצליה ובזום אני מלווה נשים שמתמודדות עם חרדה, הצפה רגשית, ביקורת עצמית ותחושה שהן חזקות ומתפקדות כלפי חוץ, אבל בפנים כבר עייפות מלסחוב הכול לבד.</p>""") + '</div>'
+        '<div class="lp-about-media"><span class="lp-glow lp-glow-about" aria-hidden="true"></span>'
+        '<img class="lp-sticker lp-sticker-sm" src="/static/img/anna-cutout.png" alt="אנה לי מילשטיין, ידיים על הלב" width="648" height="946" loading="lazy"></div></div></div>', 1)
+    form = form_sec("ערכה חינמית, ישירות למייל",
+                    "<p>השאירי פרטים וקבלי את הערכה למייל.</p>"
+                    "<p class=\"fine\">הפרטים שלך יישמרו לצורך שליחת הערכה ועדכונים הקשורים אליה. ההסכמה לדיוור שיווקי נפרדת ואופציונלית, ואפשר להסיר את עצמך בכל עת.</p>",
+                    lead_form("free", item=FREE_TITLE_KIT, register=True, button="לקבלת הערכה", success="תודה. הערכה בדרך אלייך למייל."),
+                    hid="get")
+    return layout("/first-aid-kit", "ערכת עזרה ראשונה לסיוע לאדם אחר בזמן חרדה",
+                  "ערכה חינמית עם כלים פשוטים להיות שם עבור אדם קרוב בזמן חרדה, בלי להיבהל ובלי לתקן הכול. נשלחת למייל.",
+                  head + assemble(why, inside, taste, about, form), active="/free", body_class="tashlich-page free-page kit-landing")
+
+
 def page_tashlich():
     head = f"""<section class="lp-sec lp-hero calm-hero workshops-hero">
   <div class="calm-photo calm-photo-hero" style="--calm-photo:url(/static/img/tashlich-hero.jpg);--pos:50% 50%" aria-hidden="true"></div>
@@ -1788,7 +1834,7 @@ def page_free():
         items.append(card("מדיטציה מודרכת לפתיחת הבוקר", E(CFG["meditation_url"]), "כמה דקות של נשימה ושקט לפני שהיום מתחיל. להאזנה בספוטיפיי.",
                           mark=card_art("meditation"), link="להאזנה", external=True, tint="clay"))
     tools = sec("", cards(items), wide=True)
-    options = [(f["title"], GIFTS.get(f["slug"], {}).get("page", "")) for f in FREE if f["slug"] not in ("intro-lecture", "tashlich-ritual")]
+    options = [(f["title"], GIFTS.get(f["slug"], {}).get("page", "")) for f in FREE if f["slug"] not in ("intro-lecture", "tashlich-ritual", "first-aid-kit")]
     form = form_sec("לקבלת הכלים", "<p>הכלים נשלחים למייל שתמסרי. ההסכמה לתוכן שיווקי נפרדת ואופציונלית, ואינה נדרשת לקבלת הכלים.</p>",
                     lead_form("free", note_label="הערה (אופציונלי)", extra_select=options, item_label="איזה כלי תבחרו היום?", item_required=True, item_msg="נא לבחור איזה כלי את רוצה לקבל."), hid="get")
     return layout("/free", "כלים חינמיים להרגעה", "ערכת עזרה ראשונה, חוברות עבודה, טקס תשליך ומדיטציה מודרכת. כלים חינמיים בנושא חרדה וויסות.",
@@ -2121,6 +2167,7 @@ def build():
     write("contact.html", page_contact())
     write("free.html", page_free())
     write("tashlich.html", page_tashlich())
+    write("first-aid-kit.html", page_kit())
     write("community.html", page_community())
     for hg in HIDDEN_GIFTS:
         write(hg["path"].strip("/") + ".html", page_hidden_gift(hg))
@@ -2134,7 +2181,7 @@ def build():
         write(f"workshops/{p['slug']}.html", page_workshop(p))
 
     # sitemap and robots, only when the site is public
-    urls = ["/", "/about", "/therapy", "/breathwork", "/workshops", "/lectures", "/articles", "/contact", "/free", "/community", "/tashlich", "/privacy", "/accessibility", "/terms"]
+    urls = ["/", "/about", "/therapy", "/breathwork", "/workshops", "/lectures", "/articles", "/contact", "/free", "/community", "/tashlich", "/first-aid-kit", "/privacy", "/accessibility", "/terms"]
     urls += [f"/articles/{a['slug']}" for a in ARTICLES]
     urls += [f"/lectures/{l['slug']}" for l in LECTURES if l["free"]]
     urls += [f"/workshops/{p['slug']}" for p in PRODUCTS]
