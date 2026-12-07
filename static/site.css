@@ -761,3 +761,6 @@ mark.todo { background: #FFF1C2; color: #5A4300; border-radius: 4px; padding: 0 
 .legal-body li { margin-bottom: .35em; }
 
 .articles-index [hidden] { display: none !important; }
+
+/* numbers: the Ploni font sets digits too tight; a small spacing keeps them apart (no change of order or direction) */
+.num { letter-spacing: .09em; }

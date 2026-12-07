@@ -452,7 +452,26 @@ def cta_sec(title="הצעד הראשון הוא פשוט לדבר", text="", hre
             f'<h2>{E(title)}</h2><p>{t}</p><p><a class="btn" href="{href}">{E(label)}</a></p></div></section>')
 
 
+_NUM = re.compile(r"\d+(?:[.:,/\-\u2013]\d+)*")
+_SKIP = re.compile(r"(<script\b.*?</script>|<style\b.*?</style>|<svg\b.*?</svg>|<[^>]+>)", re.S)
+
+
+def space_numbers(html_):
+    """The Ploni font sets digits too tight, so that neighbouring digits overlap ("20.12.2026"). Every number in the visible
+    text of the page body gets a small letter-spacing (class num): the digits, their order and the direction stay as they were."""
+    i = html_.find("<body")
+    if i < 0:
+        return html_
+    head, body = html_[:i], html_[i:]
+    parts = _SKIP.split(body)
+    for k in range(0, len(parts), 2):          # even parts are text, odd parts are tags/scripts
+        parts[k] = _NUM.sub(lambda m: f'<span class="num">{m.group(0)}</span>' if len(m.group(0)) > 1 else m.group(0), parts[k])
+    return head + "".join(parts)
+
+
 def write(path, content):
+    if path.endswith(".html"):
+        content = space_numbers(content)
     target = SITE / path
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(content, encoding="utf-8")
