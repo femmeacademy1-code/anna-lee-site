@@ -1317,6 +1317,24 @@ BIRTH_PRICE = """<p class="lp-when"><strong>8.1</strong><span aria-hidden="true"
 """
 
 
+STORY_ALTS = ['ביקורת בגוגל, חמישה כוכבים: ״עברתי ריברסינג אצל אנה לי, הגעתי עם חששות…״', 'ביקורת בגוגל, חמישה כוכבים: ״הייתי אצל אנה לי בסדנת ריברסינג מקצועית ובטוחה…״', 'הודעת תודה בוואטסאפ למשתתפת בסדנה: ״עוצרת מכל היום המרגש הזה…״', 'ביקורת בגוגל, חמישה כוכבים: ״אחרי מפגש משמעותי מאוד יוצאת עם כוחות מחודשים…״', 'הודעת תודה בוואטסאפ: ״מרשה לעצמי להחמיא לך שאת נותנת השראה…״']
+
+
+def stories_section():
+    """"The stories of the women": real messages and reviews (screenshots sent by Anna Lee), in a strip that slides sideways by itself,
+    fading in and out at both edges. Click opens the picture larger."""
+    def item(i, hidden=False):
+        a = ' aria-hidden="true" tabindex="-1"' if hidden else ""
+        return (f'<li class="story-item"><button type="button" class="story-btn" data-story="/static/img/story-{i}.jpg"{a}>'
+                f'<img src="/static/img/story-{i}.jpg" alt="{"" if hidden else E(STORY_ALTS[i-1])}" loading="lazy"></button></li>')
+    first = "".join(item(i) for i in range(1, 6))
+    second = "".join(item(i, True) for i in range(1, 6))
+    return f"""<section class="sec tone-auto birth-stories" id="stories"><div class="wrap">
+  <div class="sec-head"><h2>הסיפורים שלכן</h2></div></div>
+  <div class="story-strip" role="region" aria-label="הסיפורים שלכן"><ul class="story-track">{first}{second}</ul></div>
+</section>"""
+
+
 def page_birth_workshop(p):
     head = """<section class="lp-sec lp-hero calm-hero workshops-hero">
   <div class="calm-photo calm-photo-hero" style="--calm-photo:url(/static/img/birth-hero.jpg);--pos:50% 45%" aria-hidden="true"></div>
@@ -1376,7 +1394,7 @@ def page_birth_workshop(p):
                     "<p>ההרשמה נפתחה. אפשר להשאיר פרטים ואחזור אלייך עם שאלון ההתאמה.</p>",
                     lead_form("workshop", item=p["title"], note_label="משהו שחשוב לך שאדע (אופציונלי)", button="להשארת פרטים"), hid="get")
     return layout(f"/workshops/{p['slug']}", p["title"], p["summary"],
-                  head + assemble(room, breath, flow, fit, about, details, form), active="/workshops", body_class="tashlich-page birth-page")
+                  head + assemble(room, breath, flow, fit, about, stories_section(), details, form), active="/workshops", body_class="tashlich-page birth-page")
 
 
 def page_lectures():

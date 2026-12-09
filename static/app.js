@@ -363,3 +363,19 @@ function spaceNums(root) {
     save(); apply(); sync();
   });
 })();
+
+// birth page, "the stories of the women": a click opens the picture larger
+(function () {
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".story-btn");
+    if (!b) return;
+    var box = document.createElement("div");
+    box.className = "story-lightbox"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
+    var img = document.createElement("img"); img.src = b.getAttribute("data-story"); img.alt = (b.querySelector("img") || {}).alt || "";
+    box.appendChild(img);
+    function close() { box.remove(); document.removeEventListener("keydown", key); b.focus(); }
+    function key(ev) { if (ev.key === "Escape") close(); }
+    box.addEventListener("click", close); document.addEventListener("keydown", key);
+    document.body.appendChild(box);
+  });
+})();
