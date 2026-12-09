@@ -766,3 +766,22 @@ mark.todo { background: #FFF1C2; color: #5A4300; border-radius: 4px; padding: 0 
 .num { letter-spacing: .14em; display: inline !important; font: inherit !important; color: inherit !important; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; }
 .offer .was { unicode-bidi: isolate; display: inline-block; }
 .offer .num { margin-inline-end: .2em !important; }
+
+/* birth page: "the stories of the women": a strip that slides by itself, fading in and out at both edges */
+.birth-stories, .calm-stories { padding-inline: 0; overflow: hidden; text-align: center; }
+.calm-stories { padding-block: clamp(3rem, 7vw, 5rem); }
+.story-strip { overflow: hidden; direction: ltr; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%); }
+.story-track { display: flex; width: max-content; margin: 0; padding: 1.2rem 0; list-style: none; animation: story-slide 70s linear infinite; }
+.story-strip:hover .story-track, .story-strip:focus-within .story-track { animation-play-state: paused; }
+.story-item { flex: none; padding-inline-end: 1.4rem; }
+.story-btn { display: block; border: 0; padding: 0; background: #fff; cursor: zoom-in; border-radius: 22px 10px 22px 10px; overflow: hidden; box-shadow: 0 20px 34px -26px rgba(110, 66, 48, .55); }
+.story-btn img { display: block; height: clamp(260px, 32vw, 380px); width: auto; }
+@keyframes story-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .story-strip { overflow-x: auto; } .story-track { animation: none; } }
+.a11y-still .story-strip { overflow-x: auto; } .a11y-still .story-track { animation: none; }
+.story-lightbox { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 1rem; background: rgba(40, 24, 18, .78); cursor: zoom-out; }
+.story-lightbox img { max-width: min(96vw, 46rem); max-height: 92vh; border-radius: 16px; background: #fff; }
+.calm-stories { position: relative; background: #F3E4DA; }
+.calm-stories .story-btn img { height: auto; width: clamp(280px, 36vw, 500px); }
+.calm-stories .story-track { align-items: center; }
+.calm-stories .lp-wrap { margin-inline: auto; text-align: center; } .calm-stories .sec-head { margin-inline: auto; text-align: center; } .calm-stories h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 1rem; }

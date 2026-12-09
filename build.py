@@ -1241,11 +1241,12 @@ def page_calm_landing(p):
     fonts = "".join(f'<link rel="preload" href="/static/fonts/{f}.ttf" as="font" type="font/ttf" crossorigin>'
                     for f in ("PloniRegular", "PloniYadRegular"))
     float_btn = LP_FLOAT.replace("שמרי לי מקום בהרצאה", CTA)
+    calm_stories = stories_section("story-c", STORY_ALTS_CALM, "lp-sec calm-stories")
     # the passages between sections: a gentle wave in place of the fades
     passages = [
         (hero, None, None), (problem, "up", CALM_PEACH), (mood, "up", CALM_CREAM), (plan, "up", CALM_PEACH),
         (protocol, "up", CALM_CREAM), (fit, "down", CALM_CREAM), (take, "up", CALM_CREAM), (dream, "down", CALM_CREAM),
-        (story, "up", CALM_CREAM), (register, "up", CALM_PEACH),
+        (calm_stories, "up", CALM_PEACH), (story, "up", CALM_CREAM), (register, "up", CALM_PEACH),
     ]
     waved = []
     for n, (html_, kind, color) in enumerate(passages):
@@ -1317,19 +1318,22 @@ BIRTH_PRICE = """<p class="lp-when"><strong>8.1</strong><span aria-hidden="true"
 """
 
 
-STORY_ALTS = ['ביקורת בגוגל, חמישה כוכבים: ״עברתי ריברסינג אצל אנה לי, הגעתי עם חששות…״', 'ביקורת בגוגל, חמישה כוכבים: ״הייתי אצל אנה לי בסדנת ריברסינג מקצועית ובטוחה…״', 'הודעת תודה בוואטסאפ למשתתפת בסדנה: ״עוצרת מכל היום המרגש הזה…״', 'ביקורת בגוגל, חמישה כוכבים: ״אחרי מפגש משמעותי מאוד יוצאת עם כוחות מחודשים…״', 'הודעת תודה בוואטסאפ: ״מרשה לעצמי להחמיא לך שאת נותנת השראה…״']
+STORY_ALTS = ["ביקורת בגוגל, חמישה כוכבים: ״עברתי ריברסינג אצל אנה לי, הגעתי עם חששות…״", "ביקורת בגוגל, חמישה כוכבים: ״הייתי אצל אנה לי בסדנת ריברסינג מקצועית ובטוחה…״", "הודעת תודה בוואטסאפ למשתתפת בסדנה: ״עוצרת מכל היום המרגש הזה…״", "ביקורת בגוגל, חמישה כוכבים: ״אחרי מפגש משמעותי מאוד יוצאת עם כוחות מחודשים…״", "הודעת תודה בוואטסאפ: ״מרשה לעצמי להחמיא לך שאת נותנת השראה…״"]
+STORY_ALTS_CALM = ["הודעת תודה בוואטסאפ: ״אנה לי יקרה, תודה על הקורס המעניין. הצגת הדברים בצורה מקצועית ונעימה.״", "הודעת תודה בוואטסאפ: ״אנה לי יקרה, תודה לך על העברת ידע מרתק וכל כך חשוב בשבילנו כמטפלים וכישראלים…״", "הודעת תודה בוואטסאפ: ״המון המון תודה לך, זה היה קורס מעניין ומרענן. בריאות ושלווה לכולנו.״", "הודעת תודה בוואטסאפ: ״תודה רבה אנה לי על כל הידע, הכלים הפרקטיים, הנועם והסבלנות. נהניתי מאוד!״", "הודעת תודה בוואטסאפ: ״אנה לי יקרה, רוצה להודות לך על הקורס. מתנה לחיים פרטיים וכלליים…״"]
 
 
-def stories_section():
+def stories_section(prefix="story-", alts=None, cls="sec tone-auto birth-stories"):
     """"The stories of the women": real messages and reviews (screenshots sent by Anna Lee), in a strip that slides sideways by itself,
     fading in and out at both edges. Click opens the picture larger."""
+    alts = alts or STORY_ALTS
     def item(i, hidden=False):
         a = ' aria-hidden="true" tabindex="-1"' if hidden else ""
-        return (f'<li class="story-item"><button type="button" class="story-btn" data-story="/static/img/story-{i}.jpg"{a}>'
-                f'<img src="/static/img/story-{i}.jpg" alt="{"" if hidden else E(STORY_ALTS[i-1])}" loading="lazy"></button></li>')
-    first = "".join(item(i) for i in range(1, 6))
-    second = "".join(item(i, True) for i in range(1, 6))
-    return f"""<section class="sec tone-auto birth-stories" id="stories"><div class="wrap">
+        return (f'<li class="story-item"><button type="button" class="story-btn" data-story="/static/img/{prefix}{i}.jpg"{a}>'
+                f'<img src="/static/img/{prefix}{i}.jpg" alt="{"" if hidden else E(alts[i-1])}" loading="lazy"></button></li>')
+    n = len(alts)
+    first = "".join(item(i) for i in range(1, n + 1))
+    second = "".join(item(i, True) for i in range(1, n + 1))
+    return f"""<section class="{cls}" id="stories"><div class="lp-wrap">
   <div class="sec-head"><h2>הסיפורים שלכן</h2></div></div>
   <div class="story-strip" role="region" aria-label="הסיפורים שלכן"><ul class="story-track">{first}{second}</ul></div>
 </section>"""

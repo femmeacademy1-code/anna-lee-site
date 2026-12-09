@@ -445,16 +445,3 @@
 .kit-landing .kit-preview-note { margin: 1.2rem auto 0; text-align: center; max-width: 30rem; color: var(--lp-soft, #7A4F3A); }
 .kit-landing .calm-hero .free-extra { display: block; width: fit-content; max-width: min(34rem, 100%); margin: 1.4rem auto 2.2rem; padding: 1rem 1.6rem; border-radius: 26px 12px 26px 12px; background: rgba(255, 251, 246, .86); box-shadow: 0 18px 30px -24px rgba(120, 66, 50, .45); text-shadow: none; }
 
-/* birth page: "the stories of the women": a strip that slides by itself, fading in and out at both edges */
-.birth-stories { padding-inline: 0; overflow: hidden; }
-.story-strip { overflow: hidden; direction: ltr; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%); }
-.story-track { display: flex; width: max-content; margin: 0; padding: 1.2rem 0; list-style: none; animation: story-slide 70s linear infinite; }
-.story-strip:hover .story-track, .story-strip:focus-within .story-track { animation-play-state: paused; }
-.story-item { flex: none; padding-inline-end: 1.4rem; }
-.story-btn { display: block; border: 0; padding: 0; background: #fff; cursor: zoom-in; border-radius: 22px 10px 22px 10px; overflow: hidden; box-shadow: 0 20px 34px -26px rgba(110, 66, 48, .55); }
-.story-btn img { display: block; height: clamp(260px, 32vw, 380px); width: auto; }
-@keyframes story-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .story-strip { overflow-x: auto; } .story-track { animation: none; } }
-.a11y-still .story-strip { overflow-x: auto; } .a11y-still .story-track { animation: none; }
-.story-lightbox { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 1rem; background: rgba(40, 24, 18, .78); cursor: zoom-out; }
-.story-lightbox img { max-width: min(96vw, 46rem); max-height: 92vh; border-radius: 16px; background: #fff; }
