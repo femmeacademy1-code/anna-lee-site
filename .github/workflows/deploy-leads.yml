@@ -24,6 +24,7 @@ jobs:
       NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
       BREVO_LIST_REGISTRANTS: ${{ secrets.BREVO_LIST_REGISTRANTS }}
       BREVO_LIST_ID: ${{ secrets.BREVO_LIST_ID }}
+      PURCHASE_KEY: ${{ secrets.PURCHASE_KEY }}
     steps:
       - uses: actions/checkout@v4
       - name: Check secrets
@@ -46,6 +47,6 @@ jobs:
       - name: Set Worker secrets
         working-directory: worker
         run: |
-          jq -n --arg k "$BREVO_API_KEY" --arg s "$BREVO_SENDER_EMAIL" --arg n "$NOTIFY_EMAIL" --arg r "$BREVO_LIST_REGISTRANTS" --arg l "$BREVO_LIST_ID" \
-            '{BREVO_API_KEY:$k, BREVO_SENDER_EMAIL:$s, NOTIFY_EMAIL:$n} + (if $r != "" then {BREVO_LIST_REGISTRANTS:$r} else {} end) + (if $l != "" then {BREVO_LIST_ID:$l} else {} end)' \
+          jq -n --arg k "$BREVO_API_KEY" --arg s "$BREVO_SENDER_EMAIL" --arg n "$NOTIFY_EMAIL" --arg r "$BREVO_LIST_REGISTRANTS" --arg l "$BREVO_LIST_ID" --arg p "$PURCHASE_KEY" \
+            '{BREVO_API_KEY:$k, BREVO_SENDER_EMAIL:$s, NOTIFY_EMAIL:$n} + (if $r != "" then {BREVO_LIST_REGISTRANTS:$r} else {} end) + (if $l != "" then {BREVO_LIST_ID:$l} else {} end) + (if $p != "" then {PURCHASE_KEY:$p} else {} end)' \
             | npx --yes wrangler@4 secret bulk

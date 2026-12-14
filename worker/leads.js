@@ -110,10 +110,73 @@ async function followUp(env, lead) {
   for (const r of await Promise.allSettled(jobs)) if (r.status === 'rejected') console.error('[lead]', r.reason && r.reason.message);
 }
 
+// ---- purchases: Morning (payment webhook) -> the "buyers" list of the workshop in Brevo ----
+// Morning posts the payment to /purchase?key=<PURCHASE_KEY>. The item is recognised by its name (the description of the payment link),
+// PURCHASE_LISTS = [["text in the item name", buyers list number], ...]. Brevo's updateEnabled makes a repeated delivery harmless.
+const norm = (s) => String(s == null ? '' : s).replace(/[\u0591-\u05c7"'״׳\-–:,.]/g, ' ').replace(/\s+/g, ' ').trim();
+function safeEqual(a, b) {
+  a = String(a || ''); b = String(b || '');
+  if (a.length !== b.length || !a) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+// first value under a key that fits (any depth, any letter case)
+function findKey(o, re, depth = 0) {
+  if (!o || typeof o !== 'object' || depth > 6) return undefined;
+  for (const [k, v] of Object.entries(o)) if (re.test(k) && (typeof v === 'string' || typeof v === 'number')) return v;
+  for (const v of Object.values(o)) { const r = findKey(v, re, depth + 1); if (r !== undefined) return r; }
+  return undefined;
+}
+function readPurchase(p) {
+  const payer = (p && typeof p.payer === 'object' && p.payer) || {};
+  let email = clean(String(payer.email || findKey(payer, /^e-?mail$/i) || findKey(p, /^(payer)?e-?mail$/i) || ''), 120);
+  if (!EMAIL_RE.test(email)) email = '';
+  return {
+    email,
+    name: clean(String(payer.name || findKey(p, /^(payer)?name$/i) || ''), 100),
+    phone: clean(String(payer.phone || findKey(p, /^(payer)?phone$/i) || ''), 30),
+    item: clean(String(findKey(p, /^description$/i) || findKey(p, /^(item|product)(name|title)?$/i) || ''), 300),
+    productId: clean(String(findKey(p, /^productId$/i) || ''), 80),
+    total: findKey(p, /^total$/i),
+  };
+}
+function purchaseList(env, item) {
+  let pairs = [];
+  try { pairs = JSON.parse(env.PURCHASE_LISTS || '[]'); } catch (e) { console.error('[purchase] PURCHASE_LISTS is not valid JSON'); }
+  const n = norm(item);
+  for (const [needle, id] of pairs) if (n.includes(norm(needle)) && Number.isInteger(+id)) return +id;
+  return 0;
+}
+async function handlePurchase(env, req, url, ctx) {
+  if (!env.PURCHASE_KEY || !env.BREVO_API_KEY) return new Response('not configured', { status: 503 });
+  if (!safeEqual(url.searchParams.get('key') || req.headers.get('x-webhook-key'), env.PURCHASE_KEY)) return new Response('unauthorized', { status: 401 });
+  const raw = await req.text();
+  if (raw.length > 100000) return new Response('too large', { status: 413 });
+  let data;
+  try { data = JSON.parse(raw || '{}'); } catch { return new Response('bad request', { status: 400 }); }
+  const pu = readPurchase(Array.isArray(data) ? data[0] : data);
+  const list = purchaseList(env, pu.item);
+  ctx.waitUntil((async () => {
+    const jobs = [];
+    if (pu.email && list) jobs.push(brevo(env, '/contacts', { email: pu.email, attributes: { FIRSTNAME: pu.name }, listIds: [list], updateEnabled: true }));
+    // nothing is lost silently: a payment that cannot be placed in a list is reported to Anna
+    if ((!pu.email || !list) && env.NOTIFY_EMAIL) {
+      jobs.push(sendMail(env, env.NOTIFY_EMAIL, env.BREVO_SENDER_NAME, 'תשלום שלא הוכנס לרשימת רוכשות',
+        `<p>התקבל תשלום ממורנינג שלא הוכנס אוטומטית לרשימה.</p>
+<p><strong>שם:</strong> ${esc(pu.name || '-')}<br><strong>מייל:</strong> ${esc(pu.email || '(חסר)')}<br><strong>טלפון:</strong> ${esc(pu.phone || '-')}<br><strong>הפריט:</strong> ${esc(pu.item || '(חסר)')}<br><strong>סכום:</strong> ${esc(pu.total == null ? '-' : pu.total)}</p>
+<p>${!list ? 'שם הפריט לא תואם לאף סדנה מוגדרת.' : 'לא נמצאה כתובת מייל בתשלום.'}</p>`, false));
+    }
+    for (const r of await Promise.allSettled(jobs)) if (r.status === 'rejected') console.error('[purchase]', r.reason && r.reason.message);
+  })());
+  return new Response(JSON.stringify({ ok: true, list: list || null }), { status: 200, headers: { 'content-type': 'application/json' } });
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(env, req) });
+    if (url.pathname === '/purchase' && req.method === 'POST') return handlePurchase(env, req, url, ctx);
     if (url.pathname !== '/lead' || req.method !== 'POST') return reply(env, req, 404, { error: 'לא נמצא' });
 
     const allowed = (env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
