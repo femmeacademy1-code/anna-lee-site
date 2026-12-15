@@ -16,5 +16,5 @@ ITEM_LISTS = '[["רגועה בעין הסערה",7],["טקס תשליך",2],["ק
 SERVICE_LISTS = '{"therapy":12,"breathwork":13}'
 CONTACT_LIST = "16"
 # the "buyers" list of each workshop (Morning payment -> /purchase): [text in the item name, list number]
-PURCHASE_LISTS = '[["רגועה בעין הסערה",18],["ריברסינג לנשים אחרי לידה",20]]'
+PURCHASE_LISTS = '[["רגועה בעין הסערה",18],["ריברסינג לנשים אחרי לידה",20],["ריברסינג 8.1",20]]'
 # Set as secrets (never here):  BREVO_API_KEY, BREVO_SENDER_EMAIL, NOTIFY_EMAIL, BREVO_LIST_REGISTRANTS, BREVO_LIST_ID, PURCHASE_KEY (the key in the Morning webhook address)
