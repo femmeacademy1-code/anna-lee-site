@@ -178,6 +178,14 @@ def asset(path):
         return path
 
 
+GTM_ID = "GTM-K7K6QV6H"   # Google Tag Manager container of Anna Lee (the standard GTM install: head snippet + noscript right after <body>)
+GTM_HEAD = ("<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});"
+            "var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;"
+            "f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','" + GTM_ID + "');</script>\n<!-- End Google Tag Manager -->")
+GTM_BODY = ('<!-- Google Tag Manager (noscript) -->\n<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=' + GTM_ID +
+            '" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n<!-- End Google Tag Manager (noscript) -->')
+
+
 def layout(path, title, description, main, active=None, noindex=None, extra_head="", body_class="", og_image="", landing=False):
     # a landing page stands alone: the name without a link and no menu, so the way out is not
     # one tap away; the footer keeps only the legal links
@@ -223,6 +231,7 @@ def layout(path, title, description, main, active=None, noindex=None, extra_head
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+{GTM_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>{E(title)} | {E(CFG['site_name'])}</title>
@@ -239,6 +248,7 @@ def layout(path, title, description, main, active=None, noindex=None, extra_head
 {extra_head}
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
+{GTM_BODY}
 <a class="skip" href="#main">מעבר לתוכן</a>
 {draft}
 {header}
