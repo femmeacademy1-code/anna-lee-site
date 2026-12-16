@@ -1405,8 +1405,10 @@ def page_birth_workshop(p):
     soon = "יעודכן בקרוב"
     details = sec("לתת מקום גם לסיפור הלידה שלך.", tone="sage", body=BIRTH_PRICE + "<p>ההרשמה כוללת שאלון בריאות ושיחת התאמה אישית לפני אישור ההשתתפות.</p>", hid="details", wide=True)
     form = form_sec("אני רוצה לתת מקום ללידה שלי",
-                    "<p>ההרשמה נפתחה. אפשר להשאיר פרטים ואחזור אלייך עם שאלון ההתאמה.</p>",
-                    lead_form("workshop", item=p["title"], note_label="משהו שחשוב לך שאדע (אופציונלי)", button="להשארת פרטים"), hid="get")
+                    "<p>ההרשמה נפתחה. אחרי שליחת הפרטים תועברי לדף התשלום, ואחזור אלייך עם שאלון ההתאמה.</p>",
+                    lead_form("workshop", item=p["title"], note_label="משהו שחשוב לך שאדע (אופציונלי)", button="להשארת פרטים",
+                              success="קיבלתי את הפרטים שלך. מעבירה אותך עכשיו לדף התשלום.",
+                              next_page="https://mrng.to/DTD5zWsiYQ", next_early="https://mrng.to/YtA7IxK8Hw", early_until="2027-01-01T00:00:00+02:00"), hid="get")
     return layout(f"/workshops/{p['slug']}", p["title"], p["summary"],
                   head + assemble(room, breath, flow, fit, about, stories_section(), details, form), active="/workshops", body_class="tashlich-page birth-page")
 
