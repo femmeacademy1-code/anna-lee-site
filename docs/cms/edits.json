@@ -1,5 +1,157 @@
 {
   "v": 1,
   "global": {},
-  "pages": {}
+  "pages": {
+    "2027.html": {
+      "els": {
+        "#main>section:nth-of-type(1)>div:nth-of-type(2)>h1:nth-of-type(1)": {
+          "n": {
+            "1": "השנה שלי, מבפנים\n",
+            "3": "2027"
+          }
+        },
+        "#main>section:nth-of-type(1)>div:nth-of-type(2)>p:nth-of-type(1)": {
+          "t": "חוברת עבודה חינמית לשנה החדשה",
+          "b": true
+        },
+        "#main>section:nth-of-type(1)>div:nth-of-type(2)>p:nth-of-type(3)": {
+          "n": {
+            "0": ""
+          },
+          "gap": 0
+        },
+        "#main>section:nth-of-type(1)>div:nth-of-type(2)>p:nth-of-type(3)>span:nth-of-type(1)": {
+          "t": "בחינם, להורדה עד ה-10.1",
+          "b": false,
+          "lh": 24
+        },
+        "#main>section:nth-of-type(1)>div:nth-of-type(2)>p:nth-of-type(4)>a:nth-of-type(1)": {
+          "t": "אני רוצה את החוברת"
+        },
+        "#main>section:nth-of-type(1)>div:nth-of-type(2)>p:nth-of-type(2)>strong:nth-of-type(1)": {
+          "t": "השנה שלי, מבפנים",
+          "fs": 75
+        },
+        "@wnu5g": {
+          "t": "12 עמודים לצייר, לסמן ולמלא שיעזרו לך להבין איך עברה עלייך 2026 ומה את רוצה מ-2027.",
+          "color": "#6d422c",
+          "fs": 23,
+          "b": true
+        },
+        "#main>section:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(1)>h2:nth-of-type(1)": {
+          "t": "לפני המטרות של 2027, מה שלומך?"
+        },
+        "#main>section:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(2)>p:nth-of-type(1)": {
+          "t": "בתחילת שנה כולם מדברים על יעדים. אבל אולי את מגיעה לינואר עייפה. השנה עברה מהר, החזקת הרבה, וכמעט לא היה לך רגע לעצור ולשאול איך זה היה בשבילך.\n",
+          "b": true
+        },
+        "#main>section:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(2)>p:nth-of-type(3)": {
+          "t": "בשביל הרגע הזה הכנתי את החוברת."
+        },
+        "#main>section:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(2)>p:nth-of-type(2)": {
+          "t": ""
+        },
+        "#main>section:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(2)>p:nth-of-type(4)": {
+          "n": {
+            "1": " רק להסכים להתבונן"
+          }
+        },
+        "#main>section:nth-of-type(4)>div:nth-of-type(2)>div:nth-of-type(1)>h2:nth-of-type(1)": {
+          "t": "מה מחכה לך בפנים"
+        },
+        "#main>section:nth-of-type(4)>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(1)>ul:nth-of-type(1)>li:nth-of-type(1)": {
+          "t": "איך היה כל חודש"
+        },
+        "#main>section:nth-of-type(4)>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(1)>ul:nth-of-type(1)>li:nth-of-type(3)": {
+          "t": "איפה השנה יושבת בגוף"
+        },
+        "#main>section:nth-of-type(4)>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(1)>ul:nth-of-type(1)>li:nth-of-type(5)": {
+          "t": "התפקידים שהחזקת"
+        },
+        "#main>section:nth-of-type(4)>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(1)>ul:nth-of-type(1)>li:nth-of-type(2)": {
+          "t": "מה מילא ומה רוקן אותך"
+        },
+        "#main>section:nth-of-type(4)>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(1)>ul:nth-of-type(1)>li:nth-of-type(4)": {
+          "t": "שלוש מילים ל-2027"
+        },
+        "#main>section:nth-of-type(4)>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(1)>ul:nth-of-type(1)>li:nth-of-type(6)": {
+          "t": "דפים לגזור ליומן"
+        },
+        "#main>section:nth-of-type(5)>div:nth-of-type(1)>div:nth-of-type(1)>h2:nth-of-type(1)": {
+          "t": "איך עובדים איתה?"
+        },
+        "#main>section:nth-of-type(5)>div:nth-of-type(1)>div:nth-of-type(2)>ol:nth-of-type(1)>li:nth-of-type(1)>h3:nth-of-type(1)": {
+          "t": "לקבוע ביומן זמן"
+        },
+        "#main>section:nth-of-type(5)>div:nth-of-type(1)>div:nth-of-type(2)>ol:nth-of-type(1)>li:nth-of-type(1)>p:nth-of-type(1)": {
+          "t": "גג שעה"
+        },
+        "#main>section:nth-of-type(5)>div:nth-of-type(1)>div:nth-of-type(2)>ol:nth-of-type(1)>li:nth-of-type(2)>h3:nth-of-type(1)": {
+          "t": "להוריד את החוברת"
+        },
+        "#main>section:nth-of-type(5)>div:nth-of-type(1)>div:nth-of-type(2)>ol:nth-of-type(1)>li:nth-of-type(2)>p:nth-of-type(1)": {
+          "t": "אפשר להדפיס ואפשר למלא ישירות בטלפון"
+        },
+        "#main>section:nth-of-type(5)>div:nth-of-type(1)>div:nth-of-type(2)>ol:nth-of-type(1)>li:nth-of-type(3)>h3:nth-of-type(1)": {
+          "t": "לפגוש"
+        },
+        "#main>section:nth-of-type(5)>div:nth-of-type(1)>div:nth-of-type(2)>ol:nth-of-type(1)>li:nth-of-type(3)>p:nth-of-type(1)": {
+          "t": "להסכים לענות על התשובות בכנות\n(לא חייב על כולם)"
+        },
+        "#main>section:nth-of-type(3)>div:nth-of-type(1)>div:nth-of-type(2)>p:nth-of-type(1)": {
+          "t": "החוברת תאפשר לך לעצור בתוך רצף החיים, לתת מקום למה שאת מרגישה ולזהות מה מכביד עלייך."
+        },
+        "#main>section:nth-of-type(3)>div:nth-of-type(1)>div:nth-of-type(2)>p:nth-of-type(2)": {
+          "t": "באמצעות שאלות פשוטות ותרגילים פשוטים, תוכלי לנסח את מה שאת רוצה להניח ולבחור את הכוונות שאיתן תרצי להיכנס לשנה החדשה."
+        },
+        "#main>section:nth-of-type(6)>div:nth-of-type(1)>div:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)>p:nth-of-type(2)": {
+          "t": "בעבודה שלי אני משלבת שיח טיפולי, מיינדפולנס, עבודה עם הגוף והנשימה וכלים לוויסות מערכת העצבים.."
+        },
+        "#get>div:nth-of-type(1)>div:nth-of-type(1)>p:nth-of-type(1)": {
+          "t": "קחי לעצמך רגע של עצירה. השאירי פרטים וקבלי את החוברת ללא עלות.\nאפשר לעשות אותו בבית, בטבע או ליד הים, בזמן ובקצב שלך."
+        },
+        "#get>div:nth-of-type(1)>div:nth-of-type(2)>form:nth-of-type(1)>button:nth-of-type(1)": {
+          "t": "לקבלת החוברת"
+        },
+        "body>footer:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)>p:nth-of-type(3)>span:nth-of-type(2)": {
+          "t": ""
+        },
+        "body>footer:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)>p:nth-of-type(3)": {
+          "n": {
+            "2": " או לער\"ן."
+          }
+        },
+        "#main>section:nth-of-type(6)>div:nth-of-type(1)>div:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(2)>h3:nth-of-type(1)": {
+          "t": "למה יצרתי את החוברת?"
+        },
+        "#main>section:nth-of-type(6)>div:nth-of-type(1)>div:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(2)>p:nth-of-type(1)": {
+          "t": "תחילת שנה היא הזדמנות טבעית לעצור ולעשות בדיקה עם עצמנו.\nלפני שישר רצים לשנה החדשה ומה אנחנו רוצות, חשוב לבדוק מה היה, מה רוצות לקחת איתנו וממה בוחרות להיפרד.\nיצרתי את החוברת הזו מתוך רצון להנגיש רגע של התבוננות וחיבור פנימי גם מחוץ לחדר הטיפולים."
+        },
+        "#main>section:nth-of-type(4)>div:nth-of-type(2)>div:nth-of-type(2)>p:nth-of-type(1)": {
+          "t": "\"התשובה כבר אצלך את רק צריכה רגע להיזכר בה.\""
+        }
+      },
+      "layout": [
+        {
+          "op": "remove",
+          "key": "#main>section:nth-of-type(1)>div:nth-of-type(2)>h1:nth-of-type(1)"
+        },
+        {
+          "op": "add",
+          "after": "#main>section:nth-of-type(1)>div:nth-of-type(2)>p:nth-of-type(3)",
+          "id": "wnu5g",
+          "type": "text",
+          "before": true
+        },
+        {
+          "op": "remove",
+          "key": "#main>section:nth-of-type(4)>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(1)>ul:nth-of-type(1)>li:nth-of-type(8)"
+        },
+        {
+          "op": "remove",
+          "key": "#main>section:nth-of-type(4)>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(1)>ul:nth-of-type(1)>li:nth-of-type(7)"
+        }
+      ]
+    }
+  }
 }
