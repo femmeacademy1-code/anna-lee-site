@@ -152,6 +152,13 @@
           "key": "#main>section:nth-of-type(4)>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(1)>ul:nth-of-type(1)>li:nth-of-type(7)"
         }
       ]
+    },
+    "free.html": {
+      "els": {
+        "#tools>div:nth-of-type(1)>div:nth-of-type(1)>ul:nth-of-type(1)>li:nth-of-type(3)>h3:nth-of-type(1)>a:nth-of-type(1)": {
+          "t": "חוברת עבודה לשנה החדשה 2027"
+        }
+      }
     }
   }
 }
