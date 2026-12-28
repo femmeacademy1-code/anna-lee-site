@@ -21,6 +21,14 @@ keep = None
 if (out / "cms").exists():
     keep = Path(tempfile.mkdtemp()) / "cms"
     shutil.copytree(out / "cms", keep)
+# Pages created by the client in the CMS exist only in docs/ (not in site/): keep them across rebuilds too.
+extra = {}
+if out.exists():
+    for f in out.rglob("*.html"):
+        rel = f.relative_to(out)
+        if rel.parts[0] in ("cms", "static") or (root / "site" / rel).exists():
+            continue
+        extra[rel] = f.read_bytes()
 if out.exists():
     shutil.rmtree(out)
 shutil.copytree(root / "site", out)
@@ -31,6 +39,10 @@ if not base:   # custom domain at the root: GitHub Pages reads it from docs/CNAM
     (out / "CNAME").write_text(host + "\n")
 if keep:
     shutil.copytree(keep, out / "cms")
+for rel, data in extra.items():
+    (out / rel).parent.mkdir(parents=True, exist_ok=True)
+    (out / rel).write_bytes(data)
+    print("kept CMS page", rel)
 
 ATTR = re.compile(r'(\b(?:href|src|action|data-next|data-download)=")/(?!/)')
 for f in out.rglob("*.html"):
