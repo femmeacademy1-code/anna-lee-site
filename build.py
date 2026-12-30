@@ -39,7 +39,6 @@ def E(value):
 NAV = [
     ("/about", "נעים להכיר"),
     ("/therapy", "מפגשים בקליניקה"),
-    ("/breathwork", "ריברסינג"),
     ("/workshops", "סדנאות"),
     ("/lectures", "הרצאות"),
     ("/articles", "מאמרים"),
@@ -579,7 +578,7 @@ def card_art(key):
     return f'<span class="card-art">{CARD_ART[key]()}</span>' if key in CARD_ART else ""
 
 
-FREE_LINKS = {"tashlich-ritual": ("/tashlich", "לפרטים ולקבלה"), "first-aid-kit": ("/first-aid-kit", "לפרטים ולקבלה")}
+FREE_LINKS = {"tashlich-ritual": ("/tashlich", "לפרטים ולקבלה"), "first-aid-kit": ("/first-aid-kit", "לפרטים ולקבלה"), "workbooks": ("/2027", "לפרטים ולקבלה")}
 
 
 # ---------- the free lecture ----------
@@ -805,12 +804,32 @@ def page_therapy():
         extra=f"""<p>מרחב טיפולי שמאפשר לעצור רגע, להבין מה קורה מתחת לפני השטח וללמוד להחזיק את עצמך אחרת. כדי להרגיש יותר יציבה, מחוברת ונינוחה בתוך החיים שלך.</p>
 """,
         media=media_photo("/static/img/clinic-entrance.jpg", "הכניסה לקליניקה בהרצליה, שביל עץ בין צמחייה ירוקה", slot="therapy"), variant="panel", ground=boho.ground_therapy(),
-        nav=toc([("who", "למי זה מתאים"), ("how", "איך זה עובד"), ("process", "התהליך"), ("details", "פרטים ומחיר"), ("questions", "שאלות")]),
     )
     who = sec("למי הטיפול מתאים", """<p>הטיפול מתאים גם לנשים וגם לגברים.</p>
 <p>הטיפול מתאים לנשים שמרגישות שהן "מבינות הכל" ועדיין לא מצליחות להשתחרר מדפוסים שמכאיבים להן. לנשים שמתמודדות עם קושי בוויסות רגשי, חרדות, תחושת ריקנות או תקיעות מתמשכת.</p>
 <p>זה מתאים גם למי שכבר הייתה בטיפול בעבר – אבל מרגישה שהגיעה לתקרת זכוכית ורוצה לגעת ברבדים עמוקים יותר.</p>"""
               + callout("אם את מרגישה מוצפת, אם את חווה התקפי זעם, אם את מרגישה שחסרה לך גישה לחלקים רגשיים או רוחניים בתוכך – יש מקום אמיתי בשבילך כאן."), hid="who")
+    options = sec("", cards([
+        card("מפגשים בקליניקה ריברסינג", "/breathwork", "כשכבר מבינה הכול בראש, אבל משהו עדיין מרגיש תקוע בגוף.", link="לפרטים"),
+        card("מפגשים בקליניקה פסיכותרפיה גופנית", "/therapy/body-psychotherapy", "אני עובדת בגישה הוליסטית – שרואה את הקשר העמוק בין הנפש, הגוף והחיים עצמם.", link="לפרטים"),
+    ]), hid="options", wide=True)
+    return layout(
+        "/therapy",
+        "טיפול רגשי בהרצליה ובזום",
+        "טיפול רגשי פרטני לנשים ולגברים עם חרדה, הצפה וקושי בוויסות. מפגש של 60 דקות, שיחת היכרות ללא עלות.",
+        head + assemble(who.replace('class="sec tone-auto"', 'class="sec tone-auto therapy-who"', 1), options),
+        active="/therapy", body_class="therapy-page therapy-hub",
+    )
+
+
+def page_therapy_body():
+    """The sessions "body psychotherapy" in the clinic: everything of the old therapy page from "על השיטה" down.
+    The page /therapy now holds the introduction and leads to this page and to the breathwork page."""
+    head = page_head(
+        "טיפול רגשי", "מפגשים בקליניקה פסיכותרפיה גופנית",
+        media=media_photo("/static/img/therapy-session.jpg", "אנה לי מילשטיין מניחה יד בעדינות על מטופל השוכב על כרית תמיכה, בקליניקה", slot="therapy-body"), variant="panel", ground=boho.ground_therapy(),
+        nav=toc([("how", "על השיטה"), ("process", "התהליך"), ("details", "פרטים ומחיר"), ("questions", "שאלות")]),
+    )
     how = sec("על השיטה", """<p>אני עובדת בגישה הוליסטית – שרואה את הקשר העמוק בין הנפש, הגוף והחיים עצמם.</p>
 <p>השיטה שלי מתבססת על עקרונות של פסיכותרפיה, כלומר תהליך של הבנה, חקירה ושינוי של דפוסים רגשיים וחשיבתיים – אבל בצורה שמכילה גם את מה שלא תמיד אפשר להסביר במילים.</p>
 <p>במהלך המפגשים אני משלבת שיח רגשי, תרגולי נשימה, דמיון מודרך, תנועה, מגע אנרגטי וכלים מעשיים – כדי לעזור לך לא רק להבין את עצמך, אלא גם להרגיש יותר יציבות, הקלה וחיבור מבפנים.</p>""", hid="how")
@@ -854,13 +873,12 @@ def page_therapy():
     ), hid="questions", wide=True)
     form = form_sec("שיחת היכרות", f"<p>אפשר להשאיר פרטים, ואחזור אלייך בתוך {E(CFG['response_time'])} לתיאום שיחת היכרות של כ-{CFG['intro_call_minutes']} דקות, ללא עלות.</p>{contact_lines()}", lead_form("therapy"))
     return layout(
-        "/therapy",
-        "טיפול רגשי בהרצליה ובזום",
-        "טיפול רגשי פרטני לנשים ולגברים עם חרדה, הצפה וקושי בוויסות. מפגש של 60 דקות, שיחת היכרות ללא עלות.",
-        head + assemble(who.replace('class="sec tone-auto"', 'class="sec tone-auto therapy-who"', 1),
-                        how.replace('<div class="sec-head">', f'<div class="sec-head"><span class="cta-lotus" aria-hidden="true">{LP_MARK}</span>', 1),
+        "/therapy/body-psychotherapy",
+        "מפגשים בקליניקה פסיכותרפיה גופנית",
+        "טיפול רגשי פרטני בקליניקה בהרצליה ובזום, בגישה הוליסטית שמשלבת גם את הגוף והנשימה. מפגש של 60 דקות, שיחת היכרות ללא עלות.",
+        head + assemble(how.replace('<div class="sec-head">', f'<div class="sec-head"><span class="cta-lotus" aria-hidden="true">{LP_MARK}</span>', 1),
                         meeting, process, details, questions, form),
-        active="/therapy", body_class="therapy-page",
+        active="/therapy", body_class="therapy-page therapy-body",
     )
 
 
@@ -911,7 +929,7 @@ def page_breathwork():
         "ריברסינג ונשימה מעגלית בהרצליה",
         "ריברסינג ונשימה מעגלית בקליניקה בהרצליה. מפגש של 90 דקות, עם בדיקת התאמה מראש.",
         head + assemble(what.replace('class="sec tone-auto"', 'class="sec tone-auto breath-what"', 1), session, prices, fit, about, form),
-        active="/breathwork", body_class="breath-page",
+        active="/therapy", body_class="breath-page",
     )
 
 
@@ -1868,11 +1886,8 @@ def page_free():
         items.append(card("מדיטציה מודרכת לפתיחת הבוקר", E(CFG["meditation_url"]), "כמה דקות של נשימה ושקט לפני שהיום מתחיל. להאזנה בספוטיפיי.",
                           mark=card_art("meditation"), link="להאזנה", external=True, tint="clay"))
     tools = sec("", cards(items), wide=True)
-    options = [(f["title"], GIFTS.get(f["slug"], {}).get("page", "")) for f in FREE if f["slug"] not in ("intro-lecture", "tashlich-ritual", "first-aid-kit")]
-    form = form_sec("לקבלת הכלים", "<p>הכלים נשלחים למייל שתמסרי. ההסכמה לתוכן שיווקי נפרדת ואופציונלית, ואינה נדרשת לקבלת הכלים.</p>",
-                    lead_form("free", note_label="הערה (אופציונלי)", extra_select=options, item_label="איזה כלי תבחרו היום?", item_required=True, item_msg="נא לבחור איזה כלי את רוצה לקבל."), hid="get")
     return layout("/free", "כלים חינמיים להרגעה", "ערכת עזרה ראשונה, חוברות עבודה, טקס תשליך ומדיטציה מודרכת. כלים חינמיים בנושא חרדה וויסות.",
-                  head + assemble(tools.replace('<section class="sec tone-auto">', '<section class="sec tone-auto" id="tools">', 1), form), active="/free", body_class="free-page")
+                  head + assemble(tools.replace('<section class="sec tone-auto">', '<section class="sec tone-auto" id="tools">', 1)), active="/free", body_class="free-page")
 
 
 # The free files. After the form is sent, the visitor lands on the gift's own page,
@@ -2206,6 +2221,7 @@ def build():
     write("contact.html", page_contact())
     write("free.html", page_free())
     write("tashlich.html", page_tashlich())
+    write("therapy/body-psychotherapy.html", page_therapy_body())
     write("first-aid-kit.html", page_kit())
     write("community.html", page_community())
     for hg in HIDDEN_GIFTS:
@@ -2220,7 +2236,7 @@ def build():
         write(f"workshops/{p['slug']}.html", page_workshop(p))
 
     # sitemap and robots, only when the site is public
-    urls = ["/", "/about", "/therapy", "/breathwork", "/workshops", "/lectures", "/articles", "/contact", "/free", "/community", "/tashlich", "/first-aid-kit", "/privacy", "/accessibility", "/terms"]
+    urls = ["/", "/about", "/therapy", "/therapy/body-psychotherapy", "/breathwork", "/workshops", "/lectures", "/articles", "/contact", "/free", "/community", "/tashlich", "/first-aid-kit", "/privacy", "/accessibility", "/terms"]
     urls += [f"/articles/{a['slug']}" for a in ARTICLES]
     urls += [f"/lectures/{l['slug']}" for l in LECTURES if l["free"]]
     urls += [f"/workshops/{p['slug']}" for p in PRODUCTS]
