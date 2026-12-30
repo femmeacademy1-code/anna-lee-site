@@ -1,7 +1,12 @@
 // The Ploni font sets digits too tight: numbers in text set by script get the same small spacing (class "num") as the built pages
 function spaceNums(root) {
   var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [], n;
-  while ((n = w.nextNode())) if (/\d\d/.test(n.nodeValue) && !(n.parentNode.classList && n.parentNode.classList.contains("num"))) nodes.push(n);
+  var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, TITLE: 1, OPTION: 1, SELECT: 1 };
+  while ((n = w.nextNode())) {
+    var pe = n.parentElement;
+    if (!pe || SKIP[pe.tagName] || (pe.closest && pe.closest(".num, [contenteditable]"))) continue;
+    if (/\d\d/.test(n.nodeValue)) nodes.push(n);
+  }
   nodes.forEach(function (t) {
     var frag = document.createDocumentFragment(), s = t.nodeValue, re = /\d+(?:[.:,\/\-\u2013]\d+)*/g, last = 0, m;
     while ((m = re.exec(s))) {
@@ -378,4 +383,14 @@ function spaceNums(root) {
     box.addEventListener("click", close); document.addEventListener("keydown", key);
     document.body.appendChild(box);
   });
+})();
+
+// Numbers in text that the editing system (CMS) puts on the page after it loads get the same spacing as the built pages.
+// Not inside the editor itself (?cms-edit=1): there the page must keep the structure its edits are keyed to.
+(function () {
+  if (/[?&]cms-edit=1\b/.test(location.search)) return;
+  function run() { try { spaceNums(document.body); } catch (e) {} }
+  // The CMS kit re-applies its edits for ~8 seconds after the page starts (it watches the page for changes), which would undo this.
+  // So the passes come after that window; running twice is harmless (numbers already wrapped are skipped).
+  window.addEventListener("load", function () { setTimeout(run, 1200); setTimeout(run, 9000); setTimeout(run, 10500); });
 })();
