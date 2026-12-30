@@ -5,6 +5,17 @@
       "hide": [
         "breathwork.html"
       ],
+      "order": [
+        "index.html",
+        "about.html",
+        "therapy.html",
+        "workshops.html",
+        "lectures.html",
+        "articles.html",
+        "free.html",
+        "community.html",
+        "contact.html"
+      ],
       "add": [
         {
           "page": "index.html",
@@ -190,6 +201,9 @@
       }
     },
     "therapy.html": {
+      "els": {}
+    },
+    "about.html": {
       "els": {}
     }
   }
