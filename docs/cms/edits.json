@@ -1,6 +1,18 @@
 {
   "v": 1,
-  "global": {},
+  "global": {
+    "nav": {
+      "hide": [
+        "breathwork.html"
+      ],
+      "add": [
+        {
+          "page": "index.html",
+          "label": "דף בית"
+        }
+      ]
+    }
+  },
   "pages": {
     "2027.html": {
       "els": {
@@ -176,6 +188,9 @@
           "t": "החרדה לא חייבת לנהל אותך."
         }
       }
+    },
+    "therapy.html": {
+      "els": {}
     }
   }
 }
